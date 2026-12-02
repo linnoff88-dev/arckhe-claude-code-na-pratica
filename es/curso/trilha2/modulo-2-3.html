@@ -5,29 +5,29 @@
 <link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="claude-na-pratica" name="ARCKHê-course"/>
+<meta content="claude-na-pratica" name="ARCKHÉ-course"/>
 <title>2.3 Construye cualquier cosa: el stack universal | Claude Code na PrêÂ¡tica</title>
 <!-- ANTI-FOUC: bloqueante, SEPARADO, antes do Tailwind/learn.css -->
 <script>
   (function () {
     try {
       var html = document.documentElement;
-      var DEF = { theme: 'ARCKHê-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
+      var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
       function clone(o){ var r={}; for (var x in o) r[x]=o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('ARCKHê.prefs');
+        var raw = localStorage.getItem('ARCKHÉ.prefs');
         if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed==='object'){ for (var k in DEF) if (parsed[k]!=null) p[k]=parsed[k]; } }
-        else { var legacy = localStorage.getItem('theme'); if (legacy==='light') p.theme='claro'; else if (legacy==='dark') p.theme='ARCKHê-dark'; }
+        else { var legacy = localStorage.getItem('theme'); if (legacy==='light') p.theme='claro'; else if (legacy==='dark') p.theme='ARCKHÉ-dark'; }
       } catch (e) { p = clone(DEF); }
-      var THEMES = { 'ARCKHê-dark':{dark:true,attr:null,cs:'dark'},'claro':{dark:false,attr:null,cs:'light'},'sepia':{dark:false,attr:'sepia',cs:'light'},'foco':{dark:null,attr:'foco',cs:null},'contraste':{dark:true,attr:'contraste',cs:'dark'} };
-      var t = THEMES[p.theme] || THEMES['ARCKHê-dark'];
+      var THEMES = { 'ARCKHÉ-dark':{dark:true,attr:null,cs:'dark'},'claro':{dark:false,attr:null,cs:'light'},'sepia':{dark:false,attr:'sepia',cs:'light'},'foco':{dark:null,attr:'foco',cs:null},'contraste':{dark:true,attr:'contraste',cs:'dark'} };
+      var t = THEMES[p.theme] || THEMES['ARCKHÉ-dark'];
       if (t.dark===true) html.classList.add('dark'); else if (t.dark===false) html.classList.remove('dark');
       if (t.attr) html.setAttribute('data-theme', t.attr); else html.removeAttribute('data-theme');
       html.style.colorScheme = (t.cs ? t.cs : (html.classList.contains('dark')?'dark':'light'));
       html.setAttribute('data-font', p.font||'inter'); html.setAttribute('data-accent', p.accent||'emerald');
       var s = html.style, scale=(+p.fontScale||100);
-      s.setProperty('--ARCKHê-font-scale',(scale/100).toString()); s.setProperty('font-size', scale+'%');
+      s.setProperty('--ARCKHÉ-font-scale',(scale/100).toString()); s.setProperty('font-size', scale+'%');
       s.setProperty('--measure',(+p.lineWidth||68)+'ch'); s.setProperty('--lh-body',(+p.leading||1.7).toString());
       var fam = p.font==='system' ? 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif' : (p.font==='leitura' ? '"Atkinson Hyperlegible","Inter",system-ui,sans-serif' : '"Inter",system-ui,sans-serif');
       s.setProperty('--font-body', fam);
@@ -45,7 +45,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="../../../assets/learn.css" rel="stylesheet"/>
 <!-- Manifesto do curso (IDêÅ NTICO em TODA pagina) -->
-<script data-ARCKHê-manifest="" type="application/json">
+<script data-ARCKHÉ-manifest="" type="application/json">
   {
     "course": "claude-na-pratica",
     "tracks": [
@@ -80,7 +80,7 @@
     .dark body { background-color: #111827; }
     .topic-explanation { display: none; }
     .topic-explanation.active { display: block; }
-    section[data-ARCKHê-topic], [id^="topico-"], [id^="modulo-"] { scroll-margin-top: 5rem; }
+    section[data-ARCKHÉ-topic], [id^="topico-"], [id^="modulo-"] { scroll-margin-top: 5rem; }
     .skip { position:absolute; left:-999px; top:0; z-index:100; }
     .skip:focus { left:8px; top:8px; background:#111827; color:#fff; padding:8px 12px; border-radius:8px; }
 
@@ -126,9 +126,9 @@
       .wf-a:nth-child(2){animation-delay:.25s} .wf-a:nth-child(3){animation-delay:.5s} .wf-a:nth-child(4){animation-delay:.75s}
     }
   </style>
-<link href="https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/ hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHê-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha2/modulo-2-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../../en/curso/trilha2/modulo-2-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="modulo-2-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha2/modulo-2-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../../en/curso/trilha2/modulo-2-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="modulo-2-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div>
 <a class="skip" href="#conteudo">Saltar al contenido</a>
 <!-- NAV -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -140,16 +140,16 @@
 <span class="font-bold text-lg hidden sm:inline">Claude Code en la prêÂ¡ctica</span>
 </a>
 <span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://ARCKHê AI" target="_blank">ARCKHê AI</a>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://ARCKHÉ AI" target="_blank">ARCKHÉ AI</a>
 </div>
 <div class="flex items-center space-x-1 sm:space-x-2">
 <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
 <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10" href="index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Construir</span></a>
 <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Operar y ganar</span></a>
 <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Biblioteca</span></a>
-<button class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 transition-colors text-sm ml-1" data-ARCKHê-journey-open="" title="Mi recorrido" type="button">
+<button class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 transition-colors text-sm ml-1" data-ARCKHÉ-journey-open="" title="Mi recorrido" type="button">
 <span aria-hidden="true">ê¢âÂ·</span><span class="hidden lg:inline">Recorrido</span>
-<span aria-hidden="true" class="ARCKHê-journey-badge hidden"></span>
+<span aria-hidden="true" class="ARCKHÉ-journey-badge hidden"></span>
 </button>
 <button aria-label="Alternar entre tema claro y oscuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle" title="Tema claro/oscuro">
 <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
@@ -183,8 +183,8 @@
 </div>
 <!-- Medidor de progresso do modulo -->
 <div class="mt-6 max-w-2xl">
-<div aria-label="Progreso del mêÂ³dulo 2.3" aria-valuemax="100" aria-valuemin="0" class="ARCKHê-meter" data-ARCKHê-meter="modulo:2-3" role="progressbar">
-<span class="ARCKHê-meter-pct" data-ARCKHê-meter-pct="">0%</span> <span class="ARCKHê-meter-count text-neutral-400 text-sm" data-ARCKHê-meter-frac="">0 de 6</span>
+<div aria-label="Progreso del mêÂ³dulo 2.3" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter" data-ARCKHÉ-meter="modulo:2-3" role="progressbar">
+<span class="ARCKHÉ-meter-pct" data-ARCKHÉ-meter-pct="">0%</span> <span class="ARCKHÉ-meter-count text-neutral-400 text-sm" data-ARCKHÉ-meter-frac="">0 de 6</span>
 </div>
 </div>
 </div>
@@ -192,18 +192,18 @@
 <!-- CONTEUDO + TOC -->
 <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:grid lg:grid-cols-[220px_1fr] lg:gap-10" id="conteudo">
 <!-- TOC sticky -->
-<nav aria-label="êÂndice de la pêÂ¡gina" class="hidden lg:block sticky top-24 self-start" data-ARCKHê-toc="">
-<p class="text-sm text-neutral-400 mb-3">SecciêÂ³n <span class="ARCKHê-toc-pos">1</span> de <span class="ARCKHê-toc-total">6</span></p>
+<nav aria-label="êÂndice de la pêÂ¡gina" class="hidden lg:block sticky top-24 self-start" data-ARCKHÉ-toc="">
+<p class="text-sm text-neutral-400 mb-3">SecciêÂ³n <span class="ARCKHÉ-toc-pos">1</span> de <span class="ARCKHÉ-toc-total">6</span></p>
 <ul class="space-y-1 text-sm">
-<li><a class="ARCKHê-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-1">1. Primeros principios</a></li>
-<li><a class="ARCKHê-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-2">2. Protocolo de 5 pasos</a></li>
-<li><a class="ARCKHê-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-3">3. El stack universal</a></li>
-<li><a class="ARCKHê-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-4">4. ICP + extraer leads</a></li>
-<li><a class="ARCKHê-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-5">5. Validar + empaquetar</a></li>
-<li><a class="ARCKHê-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-6">6. Alta autonomêÂ­a + meta-prompt</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-1">1. Primeros principios</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-2">2. Protocolo de 5 pasos</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-3">3. El stack universal</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-4">4. ICP + extraer leads</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-5">5. Validar + empaquetar</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-6">6. Alta autonomêÂ­a + meta-prompt</a></li>
 </ul>
 </nav>
-<div class="ARCKHê-prose">
+<div class="ARCKHÉ-prose">
 <!-- SVG: a stack universal (equaêÂ§êÂ£o A+B=C / fan-out) -->
 <div class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-10 overflow-hidden">
 <svg aria-label="Las cinco piezas del stack universal ê¢â¬âpensar, guardar, crear elementos visuales, extraer datos y conectarê¢â¬â, combinadas, dan como resultado cualquier proyecto construido" class="w-full h-auto" role="img" viewbox="0 0 1000 240">
@@ -252,15 +252,15 @@
 </div>
 <h2 class="text-2xl font-bold mb-6">Contenido detallado</h2>
 <!-- TOPICO 1 -->
-<section class="mb-16" data-ARCKHê-module="2-3" data-ARCKHê-topic="modulo-2-3#topico-1" data-ARCKHê-track="2" id="topico-1">
+<section class="mb-16" data-ARCKHÉ-module="2-3" data-ARCKHÉ-topic="modulo-2-3#topico-1" data-ARCKHÉ-track="2" id="topico-1">
 <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span>
 <h2 class="text-2xl font-bold">ê°Å¸Â§Â± Primeros principios: elimina las suposiciones, cuenta los êÂ¡tomos</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHê-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHê-block="m2-3-t1-p1">Todo problema es una <strong class="text-blue-400">montêÂ³n de suposiciones sobre êÂ¡tomos</strong>. Pensar desde los primeros principios es eliminar las suposiciones, contar los êÂ¡tomos y reconstruir. La mayorêÂ­a de las personas razona por analogêÂ­a: copia lo que hacen los demêÂ¡s con pequeêÂ±as variaciones. Por eso casi nadie da grandes saltos.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-3-t1-p1">Todo problema es una <strong class="text-blue-400">montêÂ³n de suposiciones sobre êÂ¡tomos</strong>. Pensar desde los primeros principios es eliminar las suposiciones, contar los êÂ¡tomos y reconstruir. La mayorêÂ­a de las personas razona por analogêÂ­a: copia lo que hacen los demêÂ¡s con pequeêÂ±as variaciones. Por eso casi nadie da grandes saltos.</p>
 <div class="bg-dark-700/50 rounded-lg p-5 space-y-3 mb-6">
 <div><span class="text-blue-400 font-semibold">QuêÂ© es:</span><p class="text-neutral-300 text-sm">Una forma de razonar que rechaza el êÂ«porque sêÂ­êÂ». Desarmas el problema hasta llegar a las verdades que puedes verificar por tu cuenta y reconstruyes a partir de ellas.</p></div>
 <div><span class="text-blue-400 font-semibold">Por quêÂ© aprender:</span><p class="text-neutral-300 text-sm">Es como pasas de êÂ«copiar con pequeêÂ±os ajustesêÂ» a llegar a soluciones que parecêÂ­an imposibles. El êÂºnico lêÂ­mite real es la fêÂ­sica, no la convenciêÂ³n.</p></div>
@@ -275,19 +275,19 @@
 <p class="text-neutral-300 text-sm">Todo lo que parece fijo ê¢â¬â precio, plazo, nêÂºmero de personas, êÂ«la forma correctaêÂ» ê¢â¬â suele ser <em>recomendaciêÂ³n disfrazada de ley</em>. Lo que realmente sustenta (load-bearing) es la fêÂ­sica: energêÂ­a, costo del êÂ¡tomo, tiempo. En cualquier proyecto, pregêÂºntate: <strong class="text-primary">êÂ¿cuêÂ¡l es la restricciêÂ³n real aquêÂ­?</strong></p>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHê-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHê-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHê-ico-done">ê¢âÂ</span><span class="ARCKHê-label-todo">Marcar como leêÂ­do</span><span class="ARCKHê-label-done">LeêÂ­do</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span><span class="ARCKHÉ-label-todo">Marcar como leêÂ­do</span><span class="ARCKHÉ-label-done">LeêÂ­do</span></button>
 </div>
 </section>
 <!-- TOPICO 2 -->
-<section class="mb-16" data-ARCKHê-module="2-3" data-ARCKHê-topic="modulo-2-3#topico-2" data-ARCKHê-track="2" id="topico-2">
+<section class="mb-16" data-ARCKHÉ-module="2-3" data-ARCKHÉ-topic="modulo-2-3#topico-2" data-ARCKHÉ-track="2" id="topico-2">
 <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span>
 <h2 class="text-2xl font-bold">ê°Å¸ââê¯Â¸Â El protocolo de 5 pasos (el orden importa)</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHê-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHê-block="m2-3-t2-p1">Antes de construir, simplifica. El error nêÂº 1 en las automatizaciones es <strong class="text-blue-400">automatizar algo que nunca debiêÂ³ existir</strong>. Saltarte un paso hace que optimices algo que no deberêÂ­a existir; por eso el orden es sagrado.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-3-t2-p1">Antes de construir, simplifica. El error nêÂº 1 en las automatizaciones es <strong class="text-blue-400">automatizar algo que nunca debiêÂ³ existir</strong>. Saltarte un paso hace que optimices algo que no deberêÂ­a existir; por eso el orden es sagrado.</p>
 <div class="bg-dark-700/50 rounded-lg p-5 space-y-3 mb-6">
 <div><span class="text-blue-400 font-semibold">QuêÂ© es:</span><p class="text-neutral-300 text-sm">Un proceso de ingenierêÂ­a de cinco pasos para simplificar cualquier sistema o idea antes de construir.</p></div>
 <div><span class="text-blue-400 font-semibold">Por quêÂ© aprender:</span><p class="text-neutral-300 text-sm">Si optimizas antes de borrar, gastas esfuerzo puliendo basura. Borrar primero ahorra todo lo que viene despuêÂ©s.</p></div>
@@ -320,19 +320,19 @@
 <p class="text-neutral-300 text-sm">Divide todo en partes ê¢â â êÂ¿quêÂ© es un dato? êÂ¿quêÂ© es sustantivo? êÂ¿quêÂ© es una restricciêÂ³n? ê¢â â reduce hasta que la pregunta esencial quede al descubierto ê¢â â <strong class="text-primary">enuncia el problema hasta que se vuelva aburrido</strong> ê¢â â solo entonces escribe cêÂ³digo.</p>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHê-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHê-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHê-ico-done">ê¢âÂ</span><span class="ARCKHê-label-todo">Marcar como leêÂ­do</span><span class="ARCKHê-label-done">LeêÂ­do</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span><span class="ARCKHÉ-label-todo">Marcar como leêÂ­do</span><span class="ARCKHÉ-label-done">LeêÂ­do</span></button>
 </div>
 </section>
 <!-- TOPICO 3 -->
-<section class="mb-16" data-ARCKHê-module="2-3" data-ARCKHê-topic="modulo-2-3#topico-3" data-ARCKHê-track="2" id="topico-3">
+<section class="mb-16" data-ARCKHÉ-module="2-3" data-ARCKHÉ-topic="modulo-2-3#topico-3" data-ARCKHÉ-track="2" id="topico-3">
 <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span>
 <h2 class="text-2xl font-bold">ê°Å¸Â§Â© La stack universal: pensar + guardar + crear + extraer + conectar</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHê-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHê-block="m2-3-t3-p1">Los principiantes creen que necesitan decenas de herramientas confusas. No las necesitan. Casi todo lo que se construye con IA se reduce a <strong class="text-blue-400">cinco funciones</strong>. Saber esto elimina la parêÂ¡lisis.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-3-t3-p1">Los principiantes creen que necesitan decenas de herramientas confusas. No las necesitan. Casi todo lo que se construye con IA se reduce a <strong class="text-blue-400">cinco funciones</strong>. Saber esto elimina la parêÂ¡lisis.</p>
 <div class="bg-dark-700/50 rounded-lg p-5 space-y-3 mb-6">
 <div><span class="text-blue-400 font-semibold">QuêÂ© es:</span><p class="text-neutral-300 text-sm">El conjunto mêÂ­nimo de herramientas para construir prêÂ¡cticamente cualquier cosa. Sorprendentemente breve.</p></div>
 <div><span class="text-blue-400 font-semibold">Por quêÂ© aprender:</span><p class="text-neutral-300 text-sm">Agregas herramientas solo cuando una de las cinco funciones lo requiere; nunca por moda.</p></div>
@@ -367,19 +367,19 @@
 </div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHê-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHê-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHê-ico-done">ê¢âÂ</span><span class="ARCKHê-label-todo">Marcar como leêÂ­do</span><span class="ARCKHê-label-done">LeêÂ­do</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span><span class="ARCKHÉ-label-todo">Marcar como leêÂ­do</span><span class="ARCKHÉ-label-done">LeêÂ­do</span></button>
 </div>
 </section>
 <!-- TOPICO 4 -->
-<section class="mb-16" data-ARCKHê-module="2-3" data-ARCKHê-topic="modulo-2-3#topico-4" data-ARCKHê-track="2" id="topico-4">
+<section class="mb-16" data-ARCKHÉ-module="2-3" data-ARCKHÉ-topic="modulo-2-3#topico-4" data-ARCKHÉ-track="2" id="topico-4">
 <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span>
 <h2 class="text-2xl font-bold">ê°Å¸Å½Â¯ A quiêÂ©n buscas + hacer scraping con la tienda de raspadores</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHê-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHê-block="m2-3-t4-p1">Sin un pêÂºblico definido, ningêÂºn scraper sirve de nada. Primero define el <strong class="text-blue-400">Perfil de Cliente Ideal (ICP)</strong> ê¢â¬â a quiêÂ©n quieres llegar exactamente, y solo entonces empieza a recopilar datos.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-3-t4-p1">Sin un pêÂºblico definido, ningêÂºn scraper sirve de nada. Primero define el <strong class="text-blue-400">Perfil de Cliente Ideal (ICP)</strong> ê¢â¬â a quiêÂ©n quieres llegar exactamente, y solo entonces empieza a recopilar datos.</p>
 <div class="bg-dark-700/50 rounded-lg p-5 space-y-3 mb-6">
 <div><span class="text-blue-400 font-semibold">QuêÂ© es:</span><p class="text-neutral-300 text-sm">Definir nicho + lugar + seêÂ±ales (ej.: "techadores en SêÂ£o Paulo con presencia en redes") antes de abrir cualquier herramienta y luego extraer datos pêÂºblicos.</p></div>
 <div><span class="text-blue-400 font-semibold">Por quêÂ© aprender:</span><p class="text-neutral-300 text-sm">La captaciêÂ³n de leads es un juego de volumen: piensa en cientos, no en decenas. Y te pagan por el valor que creas y por cuêÂ¡nto de ese valor puedes captar o replicar.</p></div>
@@ -400,19 +400,19 @@
 <p class="text-neutral-300 text-sm">Hay opciones gratuitas y de pago. Recuerda que <strong class="text-primary">tu tiempo tambiêÂ©n tiene un costo</strong>. Si tienes mêÂ¡s capital que tiempo, las plataformas que ya entregan contactos validados (como el <strong>Apollo</strong>, apollo.io) ahorran pasos. Si tienes mêÂ¡s tiempo que capital, arma el flujo pieza por pieza con un raspador y un validador.</p>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHê-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHê-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHê-ico-done">ê¢âÂ</span><span class="ARCKHê-label-todo">Marcar como leêÂ­do</span><span class="ARCKHê-label-done">LeêÂ­do</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span><span class="ARCKHÉ-label-todo">Marcar como leêÂ­do</span><span class="ARCKHÉ-label-done">LeêÂ­do</span></button>
 </div>
 </section>
 <!-- TOPICO 5 -->
-<section class="mb-16" data-ARCKHê-module="2-3" data-ARCKHê-topic="modulo-2-3#topico-5" data-ARCKHê-track="2" id="topico-5">
+<section class="mb-16" data-ARCKHÉ-module="2-3" data-ARCKHÉ-topic="modulo-2-3#topico-5" data-ARCKHÉ-track="2" id="topico-5">
 <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span>
 <h2 class="text-2xl font-bold">ê¢Åâ¦ Validar, enriquecer y empaquetar el resultado</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHê-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHê-block="m2-3-t5-p1">Una lista grande no sirve de nada si los correos rebotan ê¢â¬â y los datos en una terminal no son un resultado. TêÂº <strong class="text-blue-400">valida</strong> los contactos y despuêÂ©s <strong class="text-blue-400">empaqueta</strong> en un formato que realmente uses: la pantalla donde abres y ya llamas al contacto.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-3-t5-p1">Una lista grande no sirve de nada si los correos rebotan ê¢â¬â y los datos en una terminal no son un resultado. TêÂº <strong class="text-blue-400">valida</strong> los contactos y despuêÂ©s <strong class="text-blue-400">empaqueta</strong> en un formato que realmente uses: la pantalla donde abres y ya llamas al contacto.</p>
 <div class="bg-dark-700/50 rounded-lg p-5 space-y-3 mb-6">
 <div><span class="text-blue-400 font-semibold">QuêÂ© es:</span><p class="text-neutral-300 text-sm">Validar correos (êÂ¿existen? êÂ¿estêÂ¡n activos?), enriquecer contactos y convertir los datos sin procesar en un HTML/dashboard utilizable.</p></div>
 <div><span class="text-blue-400 font-semibold">Por quêÂ© aprender:</span><p class="text-neutral-300 text-sm">Un correo electrêÂ³nico invêÂ¡lido perjudica la reputaciêÂ³n de tus envêÂ­os y quema la lista. Validar cuesta poco en comparaciêÂ³n con el perjuicio.</p></div>
@@ -450,19 +450,19 @@
 <p class="text-neutral-400 text-xs mt-3">FêÂ­jate: usaste cuatro de las cinco piezas ê¢â¬âpensar, extraer, validar y crear elementos visualesê¢â¬â. Solo faltêÂ³ êÂ«guardarêÂ», que entra en juego cuando quieras guardar la lista en una base de datos.</p>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHê-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHê-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHê-ico-done">ê¢âÂ</span><span class="ARCKHê-label-todo">Marcar como leêÂ­do</span><span class="ARCKHê-label-done">LeêÂ­do</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span><span class="ARCKHÉ-label-todo">Marcar como leêÂ­do</span><span class="ARCKHÉ-label-done">LeêÂ­do</span></button>
 </div>
 </section>
 <!-- TOPICO 6 -->
-<section class="mb-16" data-ARCKHê-module="2-3" data-ARCKHê-topic="modulo-2-3#topico-6" data-ARCKHê-track="2" id="topico-6">
+<section class="mb-16" data-ARCKHÉ-module="2-3" data-ARCKHÉ-topic="modulo-2-3#topico-6" data-ARCKHÉ-track="2" id="topico-6">
 <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span>
 <h2 class="text-2xl font-bold">ê°Å¸Â§Â  Alta agencia + el meta-prompt de aclaraciêÂ³n</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHê-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHê-block="m2-3-t6-p1"><strong class="text-blue-400">Alta agencia</strong> es la convicciêÂ³n de que puedes resolver, encontrar alternativas y hacer que las cosas sucedan, incluso cuando el camino obvio estêÂ¡ cerrado. Y cuando no sepas por dêÂ³nde ir, lo mejor es pedirle a la IA que primero te entreviste.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-3-t6-p1"><strong class="text-blue-400">Alta agencia</strong> es la convicciêÂ³n de que puedes resolver, encontrar alternativas y hacer que las cosas sucedan, incluso cuando el camino obvio estêÂ¡ cerrado. Y cuando no sepas por dêÂ³nde ir, lo mejor es pedirle a la IA que primero te entreviste.</p>
 <div class="bg-dark-700/50 rounded-lg p-5 space-y-3 mb-6">
 <div><span class="text-blue-400 font-semibold">QuêÂ© es:</span><p class="text-neutral-300 text-sm">La actitud de quien resuelve sin esperar permiso, combinada con un prompt que desbloquea cualquier problema mal definido.</p></div>
 <div><span class="text-blue-400 font-semibold">Por quêÂ© aprender:</span><p class="text-neutral-300 text-sm">~80% de las veces, el problema no es têÂ©cnico: es la falta de claridad sobre cuêÂ¡l es el cuello de botella. El metaprompt lo resuelve haciendo que la IA aclare tus intenciones antes de proponer una soluciêÂ³n.</p></div>
@@ -481,17 +481,17 @@
 <p class="text-neutral-300 text-sm mt-3">Pedir una soluciêÂ³n para un problema mal definido obliga a la IA a adivinar, y va a tirar una respuesta al azar. Cuando inviertes el enfoque y le pides que te entreviste, cada pregunta revela una suposiciêÂ³n oculta. Al final, el verdadero cuello de botella suele caber en una frase. Entonces sêÂ­, la soluciêÂ³n es casi trivial.</p>
 </details>
 <!-- Checagem leve opcional -->
-<div class="ARCKHê-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-ARCKHê-check="modulo-2-3#q1">
+<div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-ARCKHÉ-check="modulo-2-3#q1">
 <p class="font-medium mb-4">AutoevaluaciêÂ³n (opcional): en el orden del protocolo de 5 pasos, êÂ¿quêÂ© viene ANTES de simplificar y optimizar?</p>
-<div class="ARCKHê-check-options space-y-2">
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHê-check-option="0" type="button">Automatizar el paso cuanto antes.</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHê-check-option="1" type="button">Cuestionar cada requisito y eliminar lo que no tenga dueêÂ±o.</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHê-check-option="2" type="button">Acelerar el ciclo para ganar velocidad.</button>
+<div class="ARCKHÉ-check-options space-y-2">
+<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="0" type="button">Automatizar el paso cuanto antes.</button>
+<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="1" type="button">Cuestionar cada requisito y eliminar lo que no tenga dueêÂ±o.</button>
+<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="2" type="button">Acelerar el ciclo para ganar velocidad.</button>
 </div>
-<div aria-live="polite" class="mt-4 text-sm" data-ARCKHê-check-feedback="" role="status"></div>
+<div aria-live="polite" class="mt-4 text-sm" data-ARCKHÉ-check-feedback="" role="status"></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHê-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHê-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHê-ico-done">ê¢âÂ</span><span class="ARCKHê-label-todo">Marcar como leêÂ­do</span><span class="ARCKHê-label-done">LeêÂ­do</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span><span class="ARCKHÉ-label-todo">Marcar como leêÂ­do</span><span class="ARCKHÉ-label-done">LeêÂ­do</span></button>
 </div>
 </section>
 <!-- EXERCICIOS -->
@@ -593,7 +593,7 @@ que deseo: [lo que quiero ver y hacer]. GenêÂ©ralo en HTML, organêÂ­za
 <!-- FOOTER -->
 <footer class="border-t border-dark-600 py-8 mt-16">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Claude Code en la prêÂ¡ctica ê¢â¬â <a class="text-sky-400 hover:text-sky-300" href="https://ARCKHê AI" target="_blank">ARCKHê AI</a> êÂ· 2026</p>
+<p>Claude Code en la prêÂ¡ctica ê¢â¬â <a class="text-sky-400 hover:text-sky-300" href="https://ARCKHÉ AI" target="_blank">ARCKHÉ AI</a> êÂ· 2026</p>
 </div>
 </footer>
 <!-- SCRIPTS: nucleo v1 -->
@@ -602,7 +602,7 @@ que deseo: [lo que quiero ver y hacer]. GenêÂ©ralo en HTML, organêÂ­za
     (function(){ var tt=document.getElementById('theme-toggle'); if(!tt) return; var di=document.getElementById('theme-toggle-dark-icon'), li=document.getElementById('theme-toggle-light-icon'), html=document.documentElement;
       function sync(){ if(html.classList.contains('dark')){ li&&li.classList.remove('hidden'); di&&di.classList.add('hidden'); } else { di&&di.classList.remove('hidden'); li&&li.classList.add('hidden'); } }
       sync();
-      tt.addEventListener('click', function(){ html.classList.toggle('dark'); var dark=html.classList.contains('dark'); localStorage.setItem('theme', dark?'dark':'light'); try{ var p=JSON.parse(localStorage.getItem('ARCKHê.prefs')||'{}'); p.theme=dark?'ARCKHê-dark':'claro'; localStorage.setItem('ARCKHê.prefs', JSON.stringify(p)); }catch(e){} html.style.colorScheme=dark?'dark':'light'; sync(); }); })();
+      tt.addEventListener('click', function(){ html.classList.toggle('dark'); var dark=html.classList.contains('dark'); localStorage.setItem('theme', dark?'dark':'light'); try{ var p=JSON.parse(localStorage.getItem('ARCKHÉ.prefs')||'{}'); p.theme=dark?'ARCKHÉ-dark':'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); }catch(e){} html.style.colorScheme=dark?'dark':'light'; sync(); }); })();
     function openModal(id){ var m=document.getElementById(id); if(m){ m.classList.remove('hidden'); document.body.style.overflow='hidden'; } }
     function closeModal(){ document.querySelectorAll('.modal').forEach(function(m){ m.classList.add('hidden'); }); document.body.style.overflow='auto'; }
     document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
@@ -610,8 +610,8 @@ que deseo: [lo que quiero ver y hacer]. GenêÂ©ralo en HTML, organêÂ­za
 <!-- Camada de aprendizagem -->
 <script>
     window.addEventListener('DOMContentLoaded', function(){
-      if (window.ARCKHê && ARCKHê.registerCheck) {
-        ARCKHê.registerCheck('modulo-2-3#q1', {
+      if (window.ARCKHÉ && ARCKHÉ.registerCheck) {
+        ARCKHÉ.registerCheck('modulo-2-3#q1', {
           answer: 1,
           explain: {
             0: 'Automatizar êÂ© o êÂºltimo passo ê¢â¬â fazêÂª-lo cedo cristaliza o que deveria ter sido deletado.',
@@ -623,6 +623,6 @@ que deseo: [lo que quiero ver y hacer]. GenêÂ©ralo en HTML, organêÂ­za
     });
   </script>
 <script src="../../../assets/learn.js"></script>
-<script>if (window.ARCKHê && typeof window.ARCKHê.init==='function'){ window.ARCKHê.init(); }</script>
+<script>if (window.ARCKHÉ && typeof window.ARCKHÉ.init==='function'){ window.ARCKHÉ.init(); }</script>
 </body>
 </html>

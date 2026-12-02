@@ -1,4 +1,4 @@
-# Banco de Prompts ê¢â¬â "Claude Code na PrêÂ¡tica" (ARCKHê AI)
+# Banco de Prompts ê¢â¬â "Claude Code na PrêÂ¡tica" (ARCKHÉ AI)
 
 Banco de prompts, comandos e templates para o curso PT-BR, extraêÂ­do e adaptado de material de terceiros.
 

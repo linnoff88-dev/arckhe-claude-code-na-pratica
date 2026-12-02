@@ -13,7 +13,7 @@ Os prompts foram escritos para este curso. As skills e agentes incluêÂ­dos 
 | Superpowers (14 skills) | `skills/superpowers/` | github.com/obra/superpowers | MIT |
 | Power Design (princêÂ­pios) | `skills/power-design/` | github.com/ItsssssJack/power-design | MIT |
 | UI/UX Pro Max | `skills/ui-ux-pro-max/` | github.com/nextlevelbuilder/ui-ux-pro-max-skill | MIT |
-| Banco de Prompts (48) | `prompts/` | Escrito para este curso (ARCKHê AI) | ê¢â¬â |
+| Banco de Prompts (48) | `prompts/` | Escrito para este curso (ARCKHÉ AI) | ê¢â¬â |
 
 As imagens de exemplo das skills foram omitidas para manter o repositêÂ³rio leve; consulte o
 upstream para os assets completos.
