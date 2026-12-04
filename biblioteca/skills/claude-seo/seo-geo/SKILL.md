@@ -9,7 +9,7 @@ description: >
   "GEO", "AI search", "LLM optimization", "Perplexity", "AI citations",
   "ChatGPT search", or "AI visibility".
 user-invocable: true
-argument-hint: "[url]"
+argument-hint: "[https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/]"
 license: MIT
 metadata:
   author: AgriciDaniel
@@ -180,8 +180,8 @@ The emerging **llms.txt** standard provides AI crawlers with structured content 
 > Brief description
 
 ## Main sections
-- [Page title](url): Description
-- [Another page](url): Description
+- [Page title](https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/): Description
+- [Another page](https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/): Description
 
 ## Optional: Key facts
 - Fact 1
@@ -283,4 +283,4 @@ If DataForSEO MCP tools are available, use `ai_optimization_chat_gpt_scraper` to
 
 ## FLOW Framework Integration
 
-For prompt-guided AI content optimization, use `/seo flow optimize <url>` — FLOW's 21 optimize-stage prompts complement GEO's citability and structure analysis with evidence-led AI prompts.
+For prompt-guided AI content optimization, use `/seo flow optimize <https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/>` — FLOW's 21 optimize-stage prompts complement GEO's citability and structure analysis with evidence-led AI prompts.

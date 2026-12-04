@@ -7,7 +7,7 @@ tags:
   - framework
 ---
 
-![Claude SEO 10-principle methodology: PERCEIVE, ANALYZE, VALIDATE, ACT](../../../assets/framework.svg)
+![Claude SEO 10-principle methodology: PERCEIVE, ANALYZE, VALIDATE, ACT](https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/)
 
 # FLOW Framework
 

@@ -125,7 +125,7 @@ The skill's runbook lives in `SKILL.md`. The 20 design principles (with research
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/](https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/).
 
 ---
 

@@ -26,7 +26,7 @@
 **Restaurants within 5km radius:**
 ```bash
 curl -s "https://overpass-api.de/api/interpreter" \
-  --data-urlencode 'data=[out:json][timeout:25];(node["amenity"="restaurant"](around:5000,LAT,LNG);way["amenity"="restaurant"](around:5000,LAT,LNG););out body;>;out skel qt;'
+  --data-urlencode 'data=[out:json][timeout:25];(node["amenity"="restaurant"](https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/);way["amenity"="restaurant"](https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/););out body;>;out skel qt;'
 ```
 
 **All businesses on a street:**
@@ -38,7 +38,7 @@ curl -s "https://overpass-api.de/api/interpreter" \
 **Competitor POIs by category in bounding box:**
 ```bash
 curl -s "https://overpass-api.de/api/interpreter" \
-  --data-urlencode 'data=[out:json][timeout:25];(node["amenity"="dentist"](SOUTH,WEST,NORTH,EAST);way["amenity"="dentist"](SOUTH,WEST,NORTH,EAST););out body;>;out skel qt;'
+  --data-urlencode 'data=[out:json][timeout:25];(node["amenity"="dentist"](https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/);way["amenity"="dentist"](https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/););out body;>;out skel qt;'
 ```
 
 ### Key OSM Tags for Local SEO

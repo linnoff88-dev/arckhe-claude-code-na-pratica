@@ -2,32 +2,31 @@
 
 <html class="dark" lang="pt-BR">
 <head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="claude-na-pratica" name="ARCKHÉ-course"/>
-<title>3.4 Seu sistema operacional para o Claude Code | Claude Code na PrêÂ¡tica</title>
+<meta content="claude-na-pratica" name="inema-course"/>
+<title>3.4 Seu sistema operacional para o Claude Code | Claude Code na Prática</title>
 <!-- ANTI-FOUC: bloqueante, SEPARADO, antes do Tailwind/learn.css -->
 <script>
   (function () {
     try {
       var html = document.documentElement;
-      var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'purple' };
+      var DEF = { theme: 'inema-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'purple' };
       function clone(o){ var r={}; for (var x in o) r[x]=o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('ARCKHÉ.prefs');
+        var raw = localStorage.getItem('inema.prefs');
         if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed==='object'){ for (var k in DEF) if (parsed[k]!=null) p[k]=parsed[k]; } }
-        else { var legacy = localStorage.getItem('theme'); if (legacy==='light') p.theme='claro'; else if (legacy==='dark') p.theme='ARCKHÉ-dark'; }
+        else { var legacy = localStorage.getItem('theme'); if (legacy==='light') p.theme='claro'; else if (legacy==='dark') p.theme='inema-dark'; }
       } catch (e) { p = clone(DEF); }
-      var THEMES = { 'ARCKHÉ-dark':{dark:true,attr:null,cs:'dark'},'claro':{dark:false,attr:null,cs:'light'},'sepia':{dark:false,attr:'sepia',cs:'light'},'foco':{dark:null,attr:'foco',cs:null},'contraste':{dark:true,attr:'contraste',cs:'dark'} };
-      var t = THEMES[p.theme] || THEMES['ARCKHÉ-dark'];
+      var THEMES = { 'inema-dark':{dark:true,attr:null,cs:'dark'},'claro':{dark:false,attr:null,cs:'light'},'sepia':{dark:false,attr:'sepia',cs:'light'},'foco':{dark:null,attr:'foco',cs:null},'contraste':{dark:true,attr:'contraste',cs:'dark'} };
+      var t = THEMES[p.theme] || THEMES['inema-dark'];
       if (t.dark===true) html.classList.add('dark'); else if (t.dark===false) html.classList.remove('dark');
       if (t.attr) html.setAttribute('data-theme', t.attr); else html.removeAttribute('data-theme');
       html.style.colorScheme = (t.cs ? t.cs : (html.classList.contains('dark')?'dark':'light'));
       html.setAttribute('data-font', p.font||'inter'); html.setAttribute('data-accent', p.accent||'purple');
       var s = html.style, scale=(+p.fontScale||100);
-      s.setProperty('--ARCKHÉ-font-scale',(scale/100).toString()); s.setProperty('font-size', scale+'%');
+      s.setProperty('--inema-font-scale',(scale/100).toString()); s.setProperty('font-size', scale+'%');
       s.setProperty('--measure',(+p.lineWidth||68)+'ch'); s.setProperty('--lh-body',(+p.leading||1.7).toString());
       var fam = p.font==='system' ? 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif' : (p.font==='leitura' ? '"Atkinson Hyperlegible","Inter",system-ui,sans-serif' : '"Inter",system-ui,sans-serif');
       s.setProperty('--font-body', fam);
@@ -40,12 +39,12 @@
   </script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-    tailwind.config = { darkMode:'class', theme:{ extend:{ colors:{ primary:'#6C67BD', dark:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563'} } } } }
+    tailwind.config = { darkMode:'class', theme:{ extend:{ colors:{ primary:'#FACC15', dark:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563'} } } } }
   </script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="../../assets/learn.css" rel="stylesheet"/>
-<!-- Manifesto do curso (IDêÅ NTICO em TODA pagina) -->
-<script data-ARCKHÉ-manifest="" type="application/json">
+<!-- Manifesto do curso (IDÊNTICO em TODA pagina) -->
+<script data-inema-manifest="" type="application/json">
   {
     "course": "claude-na-pratica",
     "tracks": [
@@ -80,7 +79,7 @@
     .dark body { background-color: #111827; }
     .topic-explanation { display: none; }
     .topic-explanation.active { display: block; }
-    section[data-ARCKHÉ-topic], [id^="topico-"], [id^="modulo-"] { scroll-margin-top: 5rem; }
+    section[data-inema-topic], [id^="topico-"], [id^="modulo-"] { scroll-margin-top: 5rem; }
     .skip { position:absolute; left:-999px; top:0; z-index:100; }
     .skip:focus { left:8px; top:8px; background:#111827; color:#fff; padding:8px 12px; border-radius:8px; }
 
@@ -104,13 +103,13 @@
     html:not(.dark) .hover\:bg-purple-500\/30:hover { background-color: rgba(124,58,237,0.18); }
     /* Light mode - remove gradientes + cores especiais */
     html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
+    html:not(.dark) .text-primary { color: #a16207; }
     html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
     html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
+    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-yellow-400 { color: #a16207; }
+    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
+    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
     html:not(.dark) .text-red-400 { color: #b91c1c; }
     /* Light mode - nav */
     html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
@@ -126,30 +125,29 @@
       .wf-a:nth-child(2){animation-delay:.25s} .wf-a:nth-child(3){animation-delay:.5s} .wf-a:nth-child(4){animation-delay:.75s}
     }
   </style>
-<link href="https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-3-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha3/modulo-3-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha3/modulo-3-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<a class="skip" href="#conteudo">Pular para o conteêÂºdo</a>
+<link href="https://inematds.github.io/claude-code-na-pratica/curso/trilha3/modulo-3-4.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/claude-code-na-pratica/en/curso/trilha3/modulo-3-4.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/claude-code-na-pratica/es/curso/trilha3/modulo-3-4.html" hreflang="es" rel="alternate"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-3-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha3/modulo-3-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha3/modulo-3-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <!-- NAV -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="flex justify-between items-center h-14">
 <div class="flex items-center space-x-4">
 <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">ê¢Å¡Â¡</span>
-<span class="font-bold text-lg hidden sm:inline">Claude Code na PrêÂ¡tica</span>
+<span class="text-2xl">⚡</span>
+<span class="font-bold text-lg hidden sm:inline">Claude Code na Prática</span>
 </a>
 <span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica" target="_blank">ARCKHÉ AI.CLUB</a>
 </div>
 <div class="flex items-center space-x-1 sm:space-x-2">
 <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
 <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Construir</span></a>
 <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Operar &amp; Lucrar</span></a>
 <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Biblioteca</span></a>
-<button class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 transition-colors text-sm ml-1" data-ARCKHÉ-journey-open="" title="Minha jornada" type="button">
-<span aria-hidden="true">ê¢âÂ·</span><span class="hidden lg:inline">Jornada</span>
-<span aria-hidden="true" class="ARCKHÉ-journey-badge hidden"></span>
+<button class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 transition-colors text-sm ml-1" data-inema-journey-open="" title="Minha jornada" type="button">
+<span aria-hidden="true">◷</span><span class="hidden lg:inline">Jornada</span>
+<span aria-hidden="true" class="inema-journey-badge hidden"></span>
 </button>
 <button aria-label="Alternar tema claro/escuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle" title="Tema claro/escuro">
 <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
@@ -160,31 +158,31 @@
 </div>
 </nav>
 <!-- BREADCRUMB -->
-<nav aria-label="Trilha de navegaêÂ§êÂ£o" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+<nav aria-label="Trilha de navegação" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
 <div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-purple-400" href="../../index.html">InêÂ­cio</a>
+<a class="hover:text-purple-400" href="../../index.html">Início</a>
 <span>/</span>
 <a class="hover:text-purple-400" href="index.html">Operar &amp; Lucrar</a>
 <span>/</span>
-<span class="text-purple-400">MêÂ³dulo 3.4</span>
+<span class="text-purple-400">Módulo 3.4</span>
 </div>
 </nav>
 <!-- HEADER -->
 <header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MêâDULO 3.4</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">ê°Å¸âÂ¥ê¯Â¸Â Monte seu prêÂ³prio "sistema operacional" para o Claude Code</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">O mêÂ³dulo bêÂ´nus / capstone. VocêÂª junta tudo que aprendeu numa camada que te dêÂ¡ visêÂ£o do todo: uma pasta-raiz, um <code>CLAUDE.md</code> mestre e um painel HTML que lêÂª seus dados e mostra projetos, skills, agentes e custo de relance.</p>
+<span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MÓDULO 3.4</span>
+<h1 class="text-3xl sm:text-4xl font-bold mb-4">🖥️ Monte seu próprio "sistema operacional" para o Claude Code</h1>
+<p class="text-lg text-neutral-400 max-w-3xl">O módulo bônus / capstone. Você junta tudo que aprendeu numa camada que te dá visão do todo: uma pasta-raiz, um <code>CLAUDE.md</code> mestre e um painel HTML que lê seus dados e mostra projetos, skills, agentes e custo de relance.</p>
 <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">TêÂ³picos</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
 <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~60</div><div class="text-xs text-neutral-400">Minutos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">IntermediêÂ¡rio</div><div class="text-xs text-neutral-400">NêÂ­vel</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Intermediário</div><div class="text-xs text-neutral-400">Nível</div></div>
 <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Capstone</div><div class="text-xs text-neutral-400">Tipo</div></div>
 </div>
 <!-- Medidor de progresso do modulo -->
 <div class="mt-6 max-w-2xl">
-<div aria-label="Progresso do mêÂ³dulo 3.4" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter" data-ARCKHÉ-meter="modulo:3-4" role="progressbar">
-<span class="ARCKHÉ-meter-pct" data-ARCKHÉ-meter-pct="">0%</span> <span class="ARCKHÉ-meter-count text-neutral-400 text-sm" data-ARCKHÉ-meter-frac="">0 de 6</span>
+<div aria-label="Progresso do módulo 3.4" aria-valuemax="100" aria-valuemin="0" class="inema-meter" data-inema-meter="modulo:3-4" role="progressbar">
+<span class="inema-meter-pct" data-inema-meter-pct="">0%</span> <span class="inema-meter-count text-neutral-400 text-sm" data-inema-meter-frac="">0 de 6</span>
 </div>
 </div>
 </div>
@@ -192,39 +190,39 @@
 <!-- CONTEUDO + TOC -->
 <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:grid lg:grid-cols-[220px_1fr] lg:gap-10" id="conteudo">
 <!-- TOC sticky -->
-<nav aria-label="êÂndice da pêÂ¡gina" class="hidden lg:block sticky top-24 self-start" data-ARCKHÉ-toc="">
-<p class="text-sm text-neutral-400 mb-3">SeêÂ§êÂ£o <span class="ARCKHÉ-toc-pos">1</span> de <span class="ARCKHÉ-toc-total">6</span></p>
+<nav aria-label="Índice da página" class="hidden lg:block sticky top-24 self-start" data-inema-toc="">
+<p class="text-sm text-neutral-400 mb-3">Seção <span class="inema-toc-pos">1</span> de <span class="inema-toc-total">6</span></p>
 <ul class="space-y-1 text-sm">
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-1">1. O que êÂ© um OS pessoal</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-2">2. Estrutura de pastas</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-3">3. CLAUDE.md mestre</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-4">4. Painel HTML lendo JSON</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-5">5. Rastreio de custo</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-6">6. Onboarding + catêÂ¡logo</a></li>
+<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-1">1. O que é um OS pessoal</a></li>
+<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-2">2. Estrutura de pastas</a></li>
+<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-3">3. CLAUDE.md mestre</a></li>
+<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-4">4. Painel HTML lendo JSON</a></li>
+<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-5">5. Rastreio de custo</a></li>
+<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-6">6. Onboarding + catálogo</a></li>
 </ul>
 </nav>
-<div class="ARCKHÉ-prose">
-<!-- SVG: painel contêÂ©m mêÂ³dulos (aninhamento) + dashboard mock -->
+<div class="inema-prose">
+<!-- SVG: painel contém módulos (aninhamento) + dashboard mock -->
 <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-10 overflow-hidden">
-<svg aria-label="Ilustrativo: uma êÂ¡rvore de pastas meu-os alimenta um painel com trêÂªs mostradores ê¢â¬â Projetos, Skills/Agentes e Custo do mêÂªs com alerta de subuso" class="w-full h-auto" role="img" viewbox="0 0 1000 300">
+<svg aria-label="Ilustrativo: uma árvore de pastas meu-os alimenta um painel com três mostradores — Projetos, Skills/Agentes e Custo do mês com alerta de subuso" class="w-full h-auto" role="img" viewbox="0 0 1000 300">
 <defs>
 <lineargradient id="m34-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient>
 <filter height="180%" id="m34-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
 <pattern height="32" id="m34-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.12" r="1.3"></circle></pattern>
 <marker id="m34-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#c084fc"></path></marker>
-<marker id="m34-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker>
+<marker id="m34-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#38bdf8"></path></marker>
 </defs>
 <rect fill="url(#m34-grid)" height="300" width="1000" x="0" y="0"></rect>
 <!-- arvore de pastas (raiz contem dados que alimentam o painel) -->
 <g fill="#d8b9ff" font-family="Inter,sans-serif" font-size="12.5">
 <rect fill="#1a1230" height="200" rx="14" stroke="url(#m34-grad)" stroke-width="2.5" width="220" x="36" y="50"></rect>
-<text fill="#c084fc" font-size="14" font-weight="700" x="58" y="80">ê°Å¸âÂ meu-os/</text>
-<text x="74" y="106">ê°Å¸ââ¹ CLAUDE.md</text>
-<text x="74" y="130">ê°Å¸âÂ projetos/</text>
-<text x="74" y="154">ê°Å¸âÂ skills/ êÂ· agentes/</text>
-<text x="74" y="178">ê°Å¸âÂ conhecimento/</text>
-<text fill="#e9d5ff" x="74" y="202">ê°Å¸âÂ dados/  (JSON)</text>
-<text x="74" y="226">ê°Å¸âÂ¥ê¯Â¸Â painel/index.html</text>
+<text fill="#c084fc" font-size="14" font-weight="700" x="58" y="80">📁 meu-os/</text>
+<text x="74" y="106">📋 CLAUDE.md</text>
+<text x="74" y="130">📁 projetos/</text>
+<text x="74" y="154">📁 skills/ · agentes/</text>
+<text x="74" y="178">📁 conhecimento/</text>
+<text fill="#e9d5ff" x="74" y="202">📁 dados/  (JSON)</text>
+<text x="74" y="226">🖥️ painel/index.html</text>
 </g>
 <!-- setas: dados alimentam o painel -->
 <g fill="none" opacity="0.6" stroke="#c084fc" stroke-width="1.8">
@@ -234,89 +232,89 @@
 </g>
 <!-- monitor / dashboard mock (painel contem 3 mostradores = modulos) -->
 <rect fill="#0f0a1e" height="208" rx="16" stroke="#a855f7" stroke-width="2" width="554" x="410" y="36"></rect>
-<text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="687" y="62">ê°Å¸âÂ¥ê¯Â¸Â Painel ê¢â¬â meu OS</text>
+<text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="687" y="62">🖥️ Painel — meu OS</text>
 <g font-family="Inter,sans-serif" font-size="13" font-weight="600">
-<g class="wf-a"><rect fill="#1a1230" height="62" rx="10" stroke="#c084fc" stroke-width="2" width="160" x="430" y="78"></rect><text fill="#e9d5ff" text-anchor="middle" x="510" y="104">ê°Å¸âÂ Projetos</text><text fill="#a855f7" font-size="18" font-weight="800" text-anchor="middle" x="510" y="125">7</text></g>
-<g class="wf-a"><rect fill="#1a1230" height="62" rx="10" stroke="#c084fc" stroke-width="2" width="160" x="606" y="78"></rect><text fill="#e9d5ff" text-anchor="middle" x="686" y="104">ê°Å¸Â§Â© Skills/Agentes</text><text fill="#a855f7" font-size="18" font-weight="800" text-anchor="middle" x="686" y="125">21</text></g>
-<g class="wf-a"><rect fill="#1a1230" height="62" rx="10" stroke="#697B93" stroke-width="2" width="160" x="782" y="78"></rect><text fill="#bfe6ff" text-anchor="middle" x="862" y="104">ê¢âºÂ½ Custo do mêÂªs</text><text fill="#697B93" font-size="16" font-weight="800" text-anchor="middle" x="862" y="125">subutilizado</text></g>
+<g class="wf-a"><rect fill="#1a1230" height="62" rx="10" stroke="#c084fc" stroke-width="2" width="160" x="430" y="78"></rect><text fill="#e9d5ff" text-anchor="middle" x="510" y="104">📁 Projetos</text><text fill="#a855f7" font-size="18" font-weight="800" text-anchor="middle" x="510" y="125">7</text></g>
+<g class="wf-a"><rect fill="#1a1230" height="62" rx="10" stroke="#c084fc" stroke-width="2" width="160" x="606" y="78"></rect><text fill="#e9d5ff" text-anchor="middle" x="686" y="104">🧩 Skills/Agentes</text><text fill="#a855f7" font-size="18" font-weight="800" text-anchor="middle" x="686" y="125">21</text></g>
+<g class="wf-a"><rect fill="#1a1230" height="62" rx="10" stroke="#38bdf8" stroke-width="2" width="160" x="782" y="78"></rect><text fill="#bfe6ff" text-anchor="middle" x="862" y="104">⛽ Custo do mês</text><text fill="#38bdf8" font-size="16" font-weight="800" text-anchor="middle" x="862" y="125">subutilizado</text></g>
 </g>
 <!-- barra de custo ilustrativa -->
 <rect fill="#241a3a" height="14" rx="7" width="512" x="430" y="158"></rect>
 <rect fill="url(#m34-grad)" height="14" rx="7" width="190" x="430" y="158"></rect>
-<text fill="#9a86c0" font-family="Inter,sans-serif" font-size="11" x="430" y="196">ponteiro marcando uso baixo ê¢â¬â sinal pra reavaliar o plano</text>
-<text fill="#7c6aa0" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="687" y="276">Seu sistema, seu painel ê¢â¬â comece pequeno e cresêÂ§a por demanda. (ilustrativo)</text>
+<text fill="#9a86c0" font-family="Inter,sans-serif" font-size="11" x="430" y="196">ponteiro marcando uso baixo — sinal pra reavaliar o plano</text>
+<text fill="#7c6aa0" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="687" y="276">Seu sistema, seu painel — comece pequeno e cresça por demanda. (ilustrativo)</text>
 </svg>
 </div>
-<h2 class="text-2xl font-bold mb-6">ConteêÂºdo detalhado</h2>
+<h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2>
 <!-- TOPICO 1 -->
-<section class="mb-16" data-ARCKHÉ-module="3-4" data-ARCKHÉ-topic="modulo-3-4#topico-1" data-ARCKHÉ-track="3" id="topico-1">
+<section class="mb-16" data-inema-module="3-4" data-inema-topic="modulo-3-4#topico-1" data-inema-track="3" id="topico-1">
 <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold">ê°Å¸âÂºê¯Â¸Â O que êÂ© um "OS pessoal" para IA</h2>
+<h2 class="text-2xl font-bold">🗺️ O que é um "OS pessoal" para IA</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dêÂºvida neste têÂ³pico" type="button"><span aria-hidden="true">?</span><span>Tenho dêÂºvida</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-4-t1-p1">Conforme vocêÂª usa o Claude Code, as peêÂ§as se multiplicam: vêÂ¡rios projetos, dezenas de skills, agentes especializados, vêÂ¡rias assinaturas. Em algum momento vocêÂª perde a visêÂ£o do todo. O <strong class="text-purple-400">"sistema operacional pessoal"</strong> êÂ© a camada que te devolve essa visêÂ£o ê¢â¬â e nêÂ£o êÂ© um produto que vocêÂª compra, êÂ© um arranjo de coisas simples que vocêÂª junta sozinho.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed" data-inema-block="m3-4-t1-p1">Conforme você usa o Claude Code, as peças se multiplicam: vários projetos, dezenas de skills, agentes especializados, várias assinaturas. Em algum momento você perde a visão do todo. O <strong class="text-purple-400">"sistema operacional pessoal"</strong> é a camada que te devolve essa visão — e não é um produto que você compra, é um arranjo de coisas simples que você junta sozinho.</p>
 <div class="bg-dark-700/50 rounded-lg p-5 space-y-3 mb-6">
-<div><span class="text-purple-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">Pasta-raiz + <code>CLAUDE.md</code> mestre + painel visual que dêÂ¡ uma visêÂ£o êÂºnica do seu uso do Claude Code.</p></div>
-<div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Sem essa camada, cada projeto êÂ© uma ilha; vocêÂª nêÂ£o sabe quantas skills tem nem quanto gasta. Com ela, vocêÂª opera com mapa, nêÂ£o no escuro.</p></div>
-<div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Painel (dashboard) êÂ· fonte êÂºnica de verdade êÂ· sistema = dados + visualizaêÂ§êÂ£o (nêÂ£o um app fechado) êÂ· "comece pequeno e cresêÂ§a".</p></div>
+<div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Pasta-raiz + <code>CLAUDE.md</code> mestre + painel visual que dá uma visão única do seu uso do Claude Code.</p></div>
+<div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Sem essa camada, cada projeto é uma ilha; você não sabe quantas skills tem nem quanto gasta. Com ela, você opera com mapa, não no escuro.</p></div>
+<div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Painel (dashboard) · fonte única de verdade · sistema = dados + visualização (não um app fechado) · "comece pequeno e cresça".</p></div>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-3 flex items-center"><span class="mr-2">ê°Å¸Å¡â</span> Analogia do painel do carro</h3>
-<p class="text-neutral-300 text-sm">VocêÂª nêÂ£o olha dentro do motor o tempo todo ê¢â¬â olha o painel: velocidade, combustêÂ­vel, temperatura. Seu painel de IA faz o mesmo: quantos projetos ativos, quais skills existem, quanto gastou no mêÂªs, qual assinatura estêÂ¡ subutilizada.</p>
+<h3 class="text-lg font-semibold text-purple-400 mb-3 flex items-center"><span class="mr-2">🚗</span> Analogia do painel do carro</h3>
+<p class="text-neutral-300 text-sm">Você não olha dentro do motor o tempo todo — olha o painel: velocidade, combustível, temperatura. Seu painel de IA faz o mesmo: quantos projetos ativos, quais skills existem, quanto gastou no mês, qual assinatura está subutilizada.</p>
 </div>
 <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">ê°Å¸âÅ</span> Analogia do quadro de avisos</h3>
-<p class="text-neutral-300 text-sm">O <code>CLAUDE.md</code> mestre êÂ© o quadro na entrada: todo mundo que chega lêÂª primeiro. Ele diz onde ficam as coisas e quais sêÂ£o as regras. O painel HTML êÂ© a "vitrine" desse quadro ê¢â¬â a versêÂ£o bonita e clicêÂ¡vel.</p>
+<h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📌</span> Analogia do quadro de avisos</h3>
+<p class="text-neutral-300 text-sm">O <code>CLAUDE.md</code> mestre é o quadro na entrada: todo mundo que chega lê primeiro. Ele diz onde ficam as coisas e quais são as regras. O painel HTML é a "vitrine" desse quadro — a versão bonita e clicável.</p>
 </div>
 </div>
 <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">ê¢Â­Â</span> A regra de ouro</h3>
-<p class="text-neutral-300 text-sm"><em>O sistema êÂ© seu ê¢â¬â entêÂ£o comece pequeno e cresêÂ§a por demanda.</em> NêÂ£o tente reproduzir um painel cheio de funêÂ§êÂµes no dia 1. Monte a estrutura, um <code>CLAUDE.md</code> mestre e uma pêÂ¡gina que mostra trêÂªs coisas. Depois vocêÂª adiciona custo, onboarding, agente. Cada peêÂ§a êÂ© opcional e substituêÂ­vel.</p>
+<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">⭐</span> A regra de ouro</h3>
+<p class="text-neutral-300 text-sm"><em>O sistema é seu — então comece pequeno e cresça por demanda.</em> Não tente reproduzir um painel cheio de funções no dia 1. Monte a estrutura, um <code>CLAUDE.md</code> mestre e uma página que mostra três coisas. Depois você adiciona custo, onboarding, agente. Cada peça é opcional e substituível.</p>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span><span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-inema-read-toggle="" type="button"><span aria-hidden="true" class="inema-ico-todo">○</span><span aria-hidden="true" class="inema-ico-done">●</span><span class="inema-label-todo">Marcar como lido</span><span class="inema-label-done">Lido</span></button>
 </div>
 </section>
 <!-- TOPICO 2 -->
-<section class="mb-16" data-ARCKHÉ-module="3-4" data-ARCKHÉ-topic="modulo-3-4#topico-2" data-ARCKHÉ-track="3" id="topico-2">
+<section class="mb-16" data-inema-module="3-4" data-inema-topic="modulo-3-4#topico-2" data-inema-track="3" id="topico-2">
 <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold">ê°Å¸âÂ A estrutura de pastas: a espinha dorsal</h2>
+<h2 class="text-2xl font-bold">📁 A estrutura de pastas: a espinha dorsal</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dêÂºvida neste têÂ³pico" type="button"><span aria-hidden="true">?</span><span>Tenho dêÂºvida</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-4-t2-p1">O painel sêÂ³ consegue mostrar o que estêÂ¡ organizado. Por isso a <strong class="text-purple-400">estrutura de pastas</strong> vem antes de tudo: uma pasta-raiz com subpastas para projetos, skills, agentes, conhecimento, o painel e ê¢â¬â a peêÂ§a-chave ê¢â¬â uma pasta <code>dados/</code> com arquivos simples que o painel e o Claude leem.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed" data-inema-block="m3-4-t2-p1">O painel só consegue mostrar o que está organizado. Por isso a <strong class="text-purple-400">estrutura de pastas</strong> vem antes de tudo: uma pasta-raiz com subpastas para projetos, skills, agentes, conhecimento, o painel e — a peça-chave — uma pasta <code>dados/</code> com arquivos simples que o painel e o Claude leem.</p>
 <div class="bg-dark-700/50 rounded-lg p-5 space-y-3 mb-6">
-<div><span class="text-purple-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">Uma pasta-raiz (ex.: <code>meu-os/</code>) com subpastas por categoria e uma <code>dados/</code> para os arquivos JSON.</p></div>
-<div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A estrutura êÂ© o que torna o resto possêÂ­vel e automatizêÂ¡vel. Sem ela, nêÂ£o hêÂ¡ o que o painel possa ler.</p></div>
-<div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Pasta-raiz como êÂ­ndice êÂ· uma subpasta por categoria êÂ· dados em formato simples (JSON/markdown) que o painel e o Claude leem.</p></div>
+<div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Uma pasta-raiz (ex.: <code>meu-os/</code>) com subpastas por categoria e uma <code>dados/</code> para os arquivos JSON.</p></div>
+<div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A estrutura é o que torna o resto possível e automatizável. Sem ela, não há o que o painel possa ler.</p></div>
+<div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Pasta-raiz como índice · uma subpasta por categoria · dados em formato simples (JSON/markdown) que o painel e o Claude leem.</p></div>
 </div>
-<!-- CAIXA DE CêâDIGO: estrutura de pastas -->
+<!-- CAIXA DE CÓDIGO: estrutura de pastas -->
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-5 mb-6">
 <p class="text-sm text-neutral-400 mb-2">Estrutura sugerida da pasta-raiz</p>
 <pre class="font-mono text-sm bg-dark-900 rounded-lg p-4 overflow-x-auto text-neutral-200 whitespace-pre">meu-os/
-ê¢âÅê¢ââ¬ê¢ââ¬ CLAUDE.md            ê¢â Â o "quadro de avisos" (mestre)
-ê¢âÅê¢ââ¬ê¢ââ¬ projetos/            ê¢â Â um diretêÂ³rio por projeto seu
-ê¢âÅê¢ââ¬ê¢ââ¬ skills/              ê¢â Â suas skills
-ê¢âÅê¢ââ¬ê¢ââ¬ agentes/             ê¢â Â seus subagentes
-ê¢âÅê¢ââ¬ê¢ââ¬ conhecimento/        ê¢â Â memêÂ³ria longa (notas, referêÂªncias)
-ê¢âÅê¢ââ¬ê¢ââ¬ dados/               ê¢â Â o painel LêÅ  daqui
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ projetos.json
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ skills.json
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ agentes.json
-ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ custo.json
-ê¢ââê¢ââ¬ê¢ââ¬ painel/
-    ê¢ââê¢ââ¬ê¢ââ¬ index.html       ê¢â Â a "vitrine" clicêÂ¡vel</pre>
+├── CLAUDE.md            ← o "quadro de avisos" (mestre)
+├── projetos/            ← um diretório por projeto seu
+├── skills/              ← suas skills
+├── agentes/             ← seus subagentes
+├── conhecimento/        ← memória longa (notas, referências)
+├── dados/               ← o painel LÊ daqui
+│   ├── projetos.json
+│   ├── skills.json
+│   ├── agentes.json
+│   └── custo.json
+└── painel/
+    └── index.html       ← a "vitrine" clicável</pre>
 </div>
 <div class="space-y-6 mb-6">
 <div class="flex items-start space-x-4">
 <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">1</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold mb-2">Crie a pasta-raiz</h4><p class="text-neutral-300 text-sm">Algo como <code>meu-os/</code>. êâ° o êÂ­ndice de tudo.</p></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold mb-2">Crie a pasta-raiz</h4><p class="text-neutral-300 text-sm">Algo como <code>meu-os/</code>. É o índice de tudo.</p></div>
 </div>
 <div class="flex items-start space-x-4">
 <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">2</span></div>
@@ -324,126 +322,126 @@
 </div>
 <div class="flex items-start space-x-4">
 <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">3</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold mb-2">Reserve <code>dados/</code> para o painel</h4><p class="text-neutral-300 text-sm">êâ° onde moram <code>projetos.json</code>, <code>custo.json</code> e companhia.</p></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold mb-2">Reserve <code>dados/</code> para o painel</h4><p class="text-neutral-300 text-sm">É onde moram <code>projetos.json</code>, <code>custo.json</code> e companhia.</p></div>
 </div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span><span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-inema-read-toggle="" type="button"><span aria-hidden="true" class="inema-ico-todo">○</span><span aria-hidden="true" class="inema-ico-done">●</span><span class="inema-label-todo">Marcar como lido</span><span class="inema-label-done">Lido</span></button>
 </div>
 </section>
 <!-- TOPICO 3 -->
-<section class="mb-16" data-ARCKHÉ-module="3-4" data-ARCKHÉ-topic="modulo-3-4#topico-3" data-ARCKHÉ-track="3" id="topico-3">
+<section class="mb-16" data-inema-module="3-4" data-inema-topic="modulo-3-4#topico-3" data-inema-track="3" id="topico-3">
 <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold">ê°Å¸ââ¹ O CLAUDE.md mestre: quem manda no conjunto</h2>
+<h2 class="text-2xl font-bold">📋 O CLAUDE.md mestre: quem manda no conjunto</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dêÂºvida neste têÂ³pico" type="button"><span aria-hidden="true">?</span><span>Tenho dêÂºvida</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-4-t3-p1">O <code>CLAUDE.md</code> na raiz do <code>meu-os/</code> êÂ© o <strong class="text-purple-400">cêÂ©rebro do sistema</strong>: descreve onde fica cada coisa, as regras gerais e como o Claude deve atualizar os dados. Quando vocêÂª pede "atualize meu painel" em qualquer chat, o Claude lêÂª esse arquivo e sabe exatamente o que fazer.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed" data-inema-block="m3-4-t3-p1">O <code>CLAUDE.md</code> na raiz do <code>meu-os/</code> é o <strong class="text-purple-400">cérebro do sistema</strong>: descreve onde fica cada coisa, as regras gerais e como o Claude deve atualizar os dados. Quando você pede "atualize meu painel" em qualquer chat, o Claude lê esse arquivo e sabe exatamente o que fazer.</p>
 <div class="bg-dark-700/50 rounded-lg p-5 space-y-3 mb-6">
-<div><span class="text-purple-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">Um arquivo curto na raiz que descreve o sistema inteiro: mapa de pastas, regras e instruêÂ§êÂµes de manutenêÂ§êÂ£o.</p></div>
-<div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">êâ° a fonte de verdade que faz o sistema obedecer a comandos em linguagem natural, em qualquer chat novo.</p></div>
-<div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Mapa de pastas êÂ· regras globais êÂ· instruêÂ§êÂµes de manutenêÂ§êÂ£o ("ao adicionar uma skill, registre em <code>dados/skills.json</code>") êÂ· fica curto e estêÂ¡vel (~250 palavras).</p></div>
+<div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Um arquivo curto na raiz que descreve o sistema inteiro: mapa de pastas, regras e instruções de manutenção.</p></div>
+<div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a fonte de verdade que faz o sistema obedecer a comandos em linguagem natural, em qualquer chat novo.</p></div>
+<div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Mapa de pastas · regras globais · instruções de manutenção ("ao adicionar uma skill, registre em <code>dados/skills.json</code>") · fica curto e estável (~250 palavras).</p></div>
 </div>
-<!-- CAIXA DE CêâDIGO: esqueleto do CLAUDE.md mestre -->
+<!-- CAIXA DE CÓDIGO: esqueleto do CLAUDE.md mestre -->
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-5 mb-6">
 <p class="text-sm text-neutral-400 mb-2">Esqueleto do <code>meu-os/CLAUDE.md</code> (~250 palavras)</p>
-<pre class="font-mono text-sm bg-dark-900 rounded-lg p-4 overflow-x-auto text-neutral-200 whitespace-pre-wrap"># Meu OS pessoal ê¢â¬â Claude Code
+<pre class="font-mono text-sm bg-dark-900 rounded-lg p-4 overflow-x-auto text-neutral-200 whitespace-pre-wrap"># Meu OS pessoal — Claude Code
 
 ## Mapa de pastas
-- projetos/      ê¢â â um diretêÂ³rio por projeto
-- skills/        ê¢â â minhas skills
-- agentes/       ê¢â â meus subagentes
-- conhecimento/  ê¢â â memêÂ³ria longa
-- dados/         ê¢â â JSON que o painel lêÂª
-- painel/        ê¢â â index.html (a vitrine)
+- projetos/      → um diretório por projeto
+- skills/        → minhas skills
+- agentes/       → meus subagentes
+- conhecimento/  → memória longa
+- dados/         → JSON que o painel lê
+- painel/        → index.html (a vitrine)
 
 ## Arquivos de dados
-- dados/projetos.json  ê¢â â nome, status, objetivo
-- dados/skills.json    ê¢â â nome, descriêÂ§êÂ£o, modelo
-- dados/custo.json     ê¢â â serviêÂ§o, gasto, % de uso
+- dados/projetos.json  → nome, status, objetivo
+- dados/skills.json    → nome, descrição, modelo
+- dados/custo.json     → serviço, gasto, % de uso
 
-## Regras de manutenêÂ§êÂ£o
-- Ao adicionar projeto/skill/custo, edite Sêâ o JSON
+## Regras de manutenção
+- Ao adicionar projeto/skill/custo, edite SÓ o JSON
   correto em dados/.
-- Nunca invente preêÂ§os ou valores ê¢â¬â pergunte se faltar.
-- Mantenha este arquivo curto; detalhes vêÂ£o nos JSON.</pre>
+- Nunca invente preços ou valores — pergunte se faltar.
+- Mantenha este arquivo curto; detalhes vão nos JSON.</pre>
 </div>
 <details class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
 <summary class="cursor-pointer font-semibold text-purple-400">Indo mais fundo (opcional): por que ~250 palavras?</summary>
-<p class="text-neutral-300 text-sm mt-3">Um <code>CLAUDE.md</code> inchado êÂ© lido por inteiro em todo chat ê¢â¬â gasta contexto e envelhece rêÂ¡pido. Mantenha sêÂ³ o que êÂ© estêÂ¡vel (mapa + regras). Tudo que muda toda hora (a lista de projetos, os gastos) vive nos JSON de <code>dados/</code> e em <code>conhecimento/</code>, que o Claude lêÂª sêÂ³ quando precisa.</p>
+<p class="text-neutral-300 text-sm mt-3">Um <code>CLAUDE.md</code> inchado é lido por inteiro em todo chat — gasta contexto e envelhece rápido. Mantenha só o que é estável (mapa + regras). Tudo que muda toda hora (a lista de projetos, os gastos) vive nos JSON de <code>dados/</code> e em <code>conhecimento/</code>, que o Claude lê só quando precisa.</p>
 </details>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span><span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-inema-read-toggle="" type="button"><span aria-hidden="true" class="inema-ico-todo">○</span><span aria-hidden="true" class="inema-ico-done">●</span><span class="inema-label-todo">Marcar como lido</span><span class="inema-label-done">Lido</span></button>
 </div>
 </section>
 <!-- TOPICO 4 -->
-<section class="mb-16" data-ARCKHÉ-module="3-4" data-ARCKHÉ-topic="modulo-3-4#topico-4" data-ARCKHÉ-track="3" id="topico-4">
+<section class="mb-16" data-inema-module="3-4" data-inema-topic="modulo-3-4#topico-4" data-inema-track="3" id="topico-4">
 <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold">ê°Å¸âÂ¥ê¯Â¸Â O painel HTML que lêÂª JSON: a vitrine clicêÂ¡vel</h2>
+<h2 class="text-2xl font-bold">🖥️ O painel HTML que lê JSON: a vitrine clicável</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dêÂºvida neste têÂ³pico" type="button"><span aria-hidden="true">?</span><span>Tenho dêÂºvida</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-4-t4-p1">O painel êÂ© uma <strong class="text-purple-400">êÂºnica pêÂ¡gina <code>index.html</code></strong> que lêÂª os arquivos de <code>dados/</code> e mostra cards de projetos, lista de skills/agentes e um resumo de custo. Sem build, sem backend, sem framework ê¢â¬â abre direto no navegador (<code>file://</code>) e transforma dados crus no "painel do carro".</p>
+<p class="text-neutral-300 mb-6 leading-relaxed" data-inema-block="m3-4-t4-p1">O painel é uma <strong class="text-purple-400">única página <code>index.html</code></strong> que lê os arquivos de <code>dados/</code> e mostra cards de projetos, lista de skills/agentes e um resumo de custo. Sem build, sem backend, sem framework — abre direto no navegador (<code>file://</code>) e transforma dados crus no "painel do carro".</p>
 <div class="bg-dark-700/50 rounded-lg p-5 space-y-3 mb-6">
-<div><span class="text-purple-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">Uma pêÂ¡gina que carrega JSON local via <code>fetch</code> e renderiza blocos visuais; o Claude gera e atualiza o HTML pra vocêÂª.</p></div>
-<div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">êâ° o que faz vocêÂª olhar de relance e entender seu uso, em vez de abrir cinco arquivos.</p></div>
-<div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Uma pêÂ¡gina êÂ· sem build/backend êÂ· lêÂª JSON via <code>fetch</code> êÂ· comece com trêÂªs blocos: Projetos, Skills, Custo do mêÂªs.</p></div>
+<div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Uma página que carrega JSON local via <code>fetch</code> e renderiza blocos visuais; o Claude gera e atualiza o HTML pra você.</p></div>
+<div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o que faz você olhar de relance e entender seu uso, em vez de abrir cinco arquivos.</p></div>
+<div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Uma página · sem build/backend · lê JSON via <code>fetch</code> · comece com três blocos: Projetos, Skills, Custo do mês.</p></div>
 </div>
-<!-- CAIXA DE CêâDIGO: exemplo de painel (fetch + render mêÂ­nimo) -->
+<!-- CAIXA DE CÓDIGO: exemplo de painel (fetch + render mínimo) -->
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-5 mb-6">
-<p class="text-sm text-neutral-400 mb-2">Exemplo de painel ê¢â¬â coraêÂ§êÂ£o do <code>painel/index.html</code></p>
+<p class="text-sm text-neutral-400 mb-2">Exemplo de painel — coração do <code>painel/index.html</code></p>
 <pre class="font-mono text-sm bg-dark-900 rounded-lg p-4 overflow-x-auto text-neutral-200 whitespace-pre-wrap">&lt;div id="projetos"&gt;&lt;/div&gt;
 &lt;div id="custo"&gt;&lt;/div&gt;
 
 &lt;script&gt;
 async function carregar() {
-  // lêÂª os JSON de dados/ (caminho relativo ao index.html)
+  // lê os JSON de dados/ (caminho relativo ao index.html)
   const proj  = await fetch('../dados/projetos.json').then(r =&gt; r.json());
   const custo = await fetch('../dados/custo.json').then(r =&gt; r.json());
 
   // cards de projetos
   document.getElementById('projetos').innerHTML =
-    proj.map(p =&gt; `&lt;article&gt;&lt;b&gt;${p.nome}&lt;/b&gt; ê¢â¬â ${p.status}&lt;/article&gt;`).join('');
+    proj.map(p =&gt; `&lt;article&gt;&lt;b&gt;${p.nome}&lt;/b&gt; — ${p.status}&lt;/article&gt;`).join('');
 
   // soma de custo + alerta de subuso
   const total = custo.reduce((s, c) =&gt; s + c.gasto, 0);
   const subuso = custo.filter(c =&gt; c.uso &lt; 40);
   document.getElementById('custo').innerHTML =
-    `Total do mêÂªs: R$ ${total.toFixed(2)}` +
-    (subuso.length ? ` êÂ· ê¢Å¡Â ê¯Â¸Â subutilizado: ${subuso.map(c =&gt; c.servico).join(', ')}` : '');
+    `Total do mês: R$ ${total.toFixed(2)}` +
+    (subuso.length ? ` · ⚠️ subutilizado: ${subuso.map(c =&gt; c.servico).join(', ')}` : '');
 }
 carregar();
 &lt;/script&gt;</pre>
-<p class="text-xs text-neutral-500 mt-2">Mock ilustrativo ê¢â¬â o Claude monta o HTML/estilo completo pra vocêÂª; o que importa êÂ© o padrêÂ£o: <em>ler JSON ê¢â â renderizar ê¢â â somar/alertar</em>.</p>
+<p class="text-xs text-neutral-500 mt-2">Mock ilustrativo — o Claude monta o HTML/estilo completo pra você; o que importa é o padrão: <em>ler JSON → renderizar → somar/alertar</em>.</p>
 </div>
 <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">ê°Å¸âÂ¡</span> Dica prêÂ¡tica</h3>
-<p class="text-neutral-300 text-sm">Alguns navegadores bloqueiam <code>fetch</code> de arquivos locais por seguranêÂ§a. Se o painel abrir vazio em <code>file://</code>, peêÂ§a ao Claude para subir um servidor local simples (uma linha) ou para embutir os dados direto no HTML enquanto vocêÂª testa.</p>
+<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
+<p class="text-neutral-300 text-sm">Alguns navegadores bloqueiam <code>fetch</code> de arquivos locais por segurança. Se o painel abrir vazio em <code>file://</code>, peça ao Claude para subir um servidor local simples (uma linha) ou para embutir os dados direto no HTML enquanto você testa.</p>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span><span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-inema-read-toggle="" type="button"><span aria-hidden="true" class="inema-ico-todo">○</span><span aria-hidden="true" class="inema-ico-done">●</span><span class="inema-label-todo">Marcar como lido</span><span class="inema-label-done">Lido</span></button>
 </div>
 </section>
 <!-- TOPICO 5 -->
-<section class="mb-16" data-ARCKHÉ-module="3-4" data-ARCKHÉ-topic="modulo-3-4#topico-5" data-ARCKHÉ-track="3" id="topico-5">
+<section class="mb-16" data-inema-module="3-4" data-inema-topic="modulo-3-4#topico-5" data-inema-track="3" id="topico-5">
 <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold">ê°Å¸âÂ¸ Rastreio de custo e uso entre modelos</h2>
+<h2 class="text-2xl font-bold">💸 Rastreio de custo e uso entre modelos</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dêÂºvida neste têÂ³pico" type="button"><span aria-hidden="true">?</span><span>Tenho dêÂºvida</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-4-t5-p1">O <code>dados/custo.json</code> êÂ© o <strong class="text-purple-400">medidor de combustêÂ­vel</strong>: vocêÂª registra gasto e uso por modelo/assinatura, e o painel soma e destaca o subuso. êâ° aqui que o sistema "se paga" ê¢â¬â ver uma assinatura subutilizada pode te fazer trocar de plano e economizar.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed" data-inema-block="m3-4-t5-p1">O <code>dados/custo.json</code> é o <strong class="text-purple-400">medidor de combustível</strong>: você registra gasto e uso por modelo/assinatura, e o painel soma e destaca o subuso. É aqui que o sistema "se paga" — ver uma assinatura subutilizada pode te fazer trocar de plano e economizar.</p>
 <div class="bg-dark-700/50 rounded-lg p-5 space-y-3 mb-6">
-<div><span class="text-purple-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">Um arquivo com um item por serviêÂ§o (modelo, gasto, % de uso) que o painel soma e analisa.</p></div>
-<div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">êâ° o retorno mais concreto do sistema: clareza sobre onde o dinheiro de IA estêÂ¡ indo (e onde estêÂ¡ parado).</p></div>
-<div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Registro manual ou semiautomêÂ¡tico êÂ· um item por serviêÂ§o êÂ· campos de gasto e utilizaêÂ§êÂ£o êÂ· preêÂ§os vêÂªm da pêÂ¡gina oficial ê¢â¬â <strong>nunca chute valores</strong>.</p></div>
+<div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Um arquivo com um item por serviço (modelo, gasto, % de uso) que o painel soma e analisa.</p></div>
+<div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o retorno mais concreto do sistema: clareza sobre onde o dinheiro de IA está indo (e onde está parado).</p></div>
+<div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Registro manual ou semiautomático · um item por serviço · campos de gasto e utilização · preços vêm da página oficial — <strong>nunca chute valores</strong>.</p></div>
 </div>
-<!-- CAIXA DE CêâDIGO: exemplo de custo.json -->
+<!-- CAIXA DE CÓDIGO: exemplo de custo.json -->
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-5 mb-6">
 <p class="text-sm text-neutral-400 mb-2">Exemplo de <code>dados/custo.json</code></p>
 <pre class="font-mono text-sm bg-dark-900 rounded-lg p-4 overflow-x-auto text-neutral-200 whitespace-pre-wrap">[
@@ -451,181 +449,181 @@ carregar();
   { "servico": "API Claude (avulso)", "gasto":  35.00, "uso": 55 },
   { "servico": "Editor IA",            "gasto":  50.00, "uso": 20 }
 ]</pre>
-<p class="text-xs text-neutral-500 mt-2">Valores sêÂ£o exemplo. Use os seus reais; para a API, consulte os <a class="text-sky-400 hover:text-sky-300" href="https://www.anthropic.com/pricing" target="_blank">preêÂ§os oficiais</a>. O serviêÂ§o com <code>uso</code> baixo (aqui, 20%) êÂ© o que o painel sinaliza pra vocêÂª reavaliar.</p>
+<p class="text-xs text-neutral-500 mt-2">Valores são exemplo. Use os seus reais; para a API, consulte os <a class="text-sky-400 hover:text-sky-300" href="https://www.anthropic.com/pricing" target="_blank">preços oficiais</a>. O serviço com <code>uso</code> baixo (aqui, 20%) é o que o painel sinaliza pra você reavaliar.</p>
 </div>
 <div class="space-y-6 mb-6">
 <div class="flex items-start space-x-4">
 <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">1</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold mb-2">Liste um item por serviêÂ§o</h4><p class="text-neutral-300 text-sm">Modelo/assinatura, gasto mensal e percentual de uso.</p></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold mb-2">Liste um item por serviço</h4><p class="text-neutral-300 text-sm">Modelo/assinatura, gasto mensal e percentual de uso.</p></div>
 </div>
 <div class="flex items-start space-x-4">
 <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">2</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold mb-2">PeêÂ§a pro Claude somar e marcar subuso</h4><p class="text-neutral-300 text-sm">Total do mêÂªs + alerta para os serviêÂ§os de baixa utilizaêÂ§êÂ£o.</p></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold mb-2">Peça pro Claude somar e marcar subuso</h4><p class="text-neutral-300 text-sm">Total do mês + alerta para os serviços de baixa utilização.</p></div>
 </div>
 <div class="flex items-start space-x-4">
 <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">3</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold mb-2">Mostre total e alertas no painel</h4><p class="text-neutral-300 text-sm">De relance vocêÂª decide se vale manter, baixar ou cancelar um plano.</p></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold mb-2">Mostre total e alertas no painel</h4><p class="text-neutral-300 text-sm">De relance você decide se vale manter, baixar ou cancelar um plano.</p></div>
 </div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span><span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-inema-read-toggle="" type="button"><span aria-hidden="true" class="inema-ico-todo">○</span><span aria-hidden="true" class="inema-ico-done">●</span><span class="inema-label-todo">Marcar como lido</span><span class="inema-label-done">Lido</span></button>
 </div>
 </section>
 <!-- TOPICO 6 -->
-<section class="mb-16" data-ARCKHÉ-module="3-4" data-ARCKHÉ-topic="modulo-3-4#topico-6" data-ARCKHÉ-track="3" id="topico-6">
+<section class="mb-16" data-inema-module="3-4" data-inema-topic="modulo-3-4#topico-6" data-inema-track="3" id="topico-6">
 <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold">ê°Å¸Å¡â¬ Onboarding e catêÂ¡logo de skills/agentes</h2>
+<h2 class="text-2xl font-bold">🚀 Onboarding e catálogo de skills/agentes</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dêÂºvida neste têÂ³pico" type="button"><span aria-hidden="true">?</span><span>Tenho dêÂºvida</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-4-t6-p1">Duas peêÂ§as fecham o sistema. O <strong class="text-purple-400">onboarding</strong> faz o Claude vasculhar sua mêÂ¡quina (sêÂ³ leitura), descobrir as ferramentas que vocêÂª usa e preencher os dados iniciais. O <strong class="text-purple-400">catêÂ¡logo</strong> mantêÂ©m um registro de cada skill e agente ê¢â¬â com o modelo certo pra cada tarefa ê¢â¬â pra vocêÂª nunca reinventar a roda.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed" data-inema-block="m3-4-t6-p1">Duas peças fecham o sistema. O <strong class="text-purple-400">onboarding</strong> faz o Claude vasculhar sua máquina (só leitura), descobrir as ferramentas que você usa e preencher os dados iniciais. O <strong class="text-purple-400">catálogo</strong> mantém um registro de cada skill e agente — com o modelo certo pra cada tarefa — pra você nunca reinventar a roda.</p>
 <div class="bg-dark-700/50 rounded-lg p-5 space-y-3 mb-6">
-<div><span class="text-purple-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">Onboarding = detecêÂ§êÂ£o de ferramentas no PATH com confirmaêÂ§êÂ£o antes de gravar. CatêÂ¡logo = <code>skills.json</code> e <code>agentes.json</code> com nome, descriêÂ§êÂ£o e modelo recomendado.</p></div>
-<div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">O onboarding deixa o sistema "pronto para rodar" na sua mêÂ¡quina sem digitaêÂ§êÂ£o manual; o catêÂ¡logo evita esquecer o que vocêÂª jêÂ¡ tem.</p></div>
-<div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Comandos seguros sêÂ³ de leitura êÂ· confirmaêÂ§êÂ£o antes de gravar êÂ· modelo forte para raciocêÂ­nio profundo, modelo leve para tarefas repetitivas êÂ· nada êÂ© fixo, tudo êÂ© editêÂ¡vel.</p></div>
+<div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Onboarding = detecção de ferramentas no PATH com confirmação antes de gravar. Catálogo = <code>skills.json</code> e <code>agentes.json</code> com nome, descrição e modelo recomendado.</p></div>
+<div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">O onboarding deixa o sistema "pronto para rodar" na sua máquina sem digitação manual; o catálogo evita esquecer o que você já tem.</p></div>
+<div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Comandos seguros só de leitura · confirmação antes de gravar · modelo forte para raciocínio profundo, modelo leve para tarefas repetitivas · nada é fixo, tudo é editável.</p></div>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">ê¢Åâ Boas prêÂ¡ticas do onboarding</h4>
+<h4 class="font-bold text-purple-400 mb-4">✓ Boas práticas do onboarding</h4>
 <ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-purple-400">ê¢Åâ</span><span>Detecte por binêÂ¡rios no PATH e configs conhecidas ê¢â¬â sêÂ³ leitura.</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">ê¢Åâ</span><span>Mostre a lista e peêÂ§a confirmaêÂ§êÂ£o antes de gravar.</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">ê¢Åâ</span><span>Grave em <code>dados/ferramentas.json</code>; o que faltar, vocêÂª adiciona depois.</span></li>
+<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Detecte por binários no PATH e configs conhecidas — só leitura.</span></li>
+<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Mostre a lista e peça confirmação antes de gravar.</span></li>
+<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Grave em <code>dados/ferramentas.json</code>; o que faltar, você adiciona depois.</span></li>
 </ul>
 </div>
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">ê¢Åâ O que evitar</h4>
+<h4 class="font-bold text-red-400 mb-4">✗ O que evitar</h4>
 <ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">ê¢Åâ</span><span>Deixar o Claude gravar sem vocêÂª revisar a lista.</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">ê¢Åâ</span><span>CatêÂ¡logo sem o campo de modelo recomendado.</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">ê¢Åâ</span><span>Tratar o que nêÂ£o foi detectado como "impossêÂ­vel" ê¢â¬â êÂ© sêÂ³ adicionar.</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Deixar o Claude gravar sem você revisar a lista.</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Catálogo sem o campo de modelo recomendado.</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Tratar o que não foi detectado como "impossível" — é só adicionar.</span></li>
 </ul>
 </div>
 </div>
-<!-- CAIXA DE CêâDIGO: exemplo de skills.json -->
+<!-- CAIXA DE CÓDIGO: exemplo de skills.json -->
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-5 mb-6">
-<p class="text-sm text-neutral-400 mb-2">Exemplo de <code>dados/skills.json</code> (catêÂ¡logo)</p>
+<p class="text-sm text-neutral-400 mb-2">Exemplo de <code>dados/skills.json</code> (catálogo)</p>
 <pre class="font-mono text-sm bg-dark-900 rounded-lg p-4 overflow-x-auto text-neutral-200 whitespace-pre-wrap">[
   { "nome": "revisar-texto", "faz": "revisa ortografia e clareza",
     "modelo": "leve (tarefa repetitiva)" },
   { "nome": "arquiteto", "faz": "planeja arquitetura de projeto",
-    "modelo": "forte (raciocêÂ­nio profundo)" }
+    "modelo": "forte (raciocínio profundo)" }
 ]</pre>
 </div>
 <details class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
 <summary class="cursor-pointer font-semibold text-purple-400">Indo mais fundo (opcional): metas e um agente open-source</summary>
-<p class="text-neutral-300 text-sm mt-3">Para deixar o sistema mais vivo, registre metas de mêÂ©dio prazo num <code>dados/metas.json</code> que o painel exibe como progresso, e ligue <code>conhecimento/</code> como memêÂ³ria longa. Se quiser conversar sobre suas metas, vocêÂª pode plugar um agente <strong>open-source</strong> e gratuito ê¢â¬â por exemplo o <a class="text-sky-400 hover:text-sky-300" href="https://github.com/NousResearch/hermes-agent" target="_blank">Hermes Agent</a>, totalmente opcional e sem custos ocultos. Nada disso êÂ© obrigatêÂ³rio: o painel funciona muito bem sozinho.</p>
+<p class="text-neutral-300 text-sm mt-3">Para deixar o sistema mais vivo, registre metas de médio prazo num <code>dados/metas.json</code> que o painel exibe como progresso, e ligue <code>conhecimento/</code> como memória longa. Se quiser conversar sobre suas metas, você pode plugar um agente <strong>open-source</strong> e gratuito — por exemplo o <a class="text-sky-400 hover:text-sky-300" href="https://github.com/NousResearch/hermes-agent" target="_blank">Hermes Agent</a>, totalmente opcional e sem custos ocultos. Nada disso é obrigatório: o painel funciona muito bem sozinho.</p>
 </details>
 <!-- Checagem leve opcional -->
-<div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-ARCKHÉ-check="modulo-3-4#q1">
+<div class="inema-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-inema-check="modulo-3-4#q1">
 <p class="font-medium mb-4">Auto-checagem (opcional): o que torna o painel HTML capaz de se manter atualizado por comandos em linguagem natural?</p>
-<div class="ARCKHÉ-check-options space-y-2">
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="0" type="button">Um backend rodando o tempo todo num servidor pago.</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="1" type="button">Dados centralizados em JSON + um CLAUDE.md mestre que diz ao Claude qual arquivo editar.</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="2" type="button">Decorar comandos especiais e digitêÂ¡-los na ordem certa.</button>
+<div class="inema-check-options space-y-2">
+<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-inema-check-option="0" type="button">Um backend rodando o tempo todo num servidor pago.</button>
+<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-inema-check-option="1" type="button">Dados centralizados em JSON + um CLAUDE.md mestre que diz ao Claude qual arquivo editar.</button>
+<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-inema-check-option="2" type="button">Decorar comandos especiais e digitá-los na ordem certa.</button>
 </div>
-<div aria-live="polite" class="mt-4 text-sm" data-ARCKHÉ-check-feedback="" role="status"></div>
+<div aria-live="polite" class="mt-4 text-sm" data-inema-check-feedback="" role="status"></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span><span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido</span></button>
+<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-inema-read-toggle="" type="button"><span aria-hidden="true" class="inema-ico-todo">○</span><span aria-hidden="true" class="inema-ico-done">●</span><span class="inema-label-todo">Marcar como lido</span><span class="inema-label-done">Lido</span></button>
 </div>
 </section>
-<!-- EXEMPLO PRêÂTICO GUIADO -->
+<!-- EXEMPLO PRÁTICO GUIADO -->
 <section class="mb-16">
-<h2 class="text-2xl font-bold mb-6">ê°Å¸Â§Âª Exemplo prêÂ¡tico guiado</h2>
-<p class="text-neutral-300 text-sm mb-6">Monte uma versêÂ£o mêÂ­nima funcional do seu OS pessoal, do zero ao painel aberto no navegador.</p>
+<h2 class="text-2xl font-bold mb-6">🧪 Exemplo prático guiado</h2>
+<p class="text-neutral-300 text-sm mb-6">Monte uma versão mínima funcional do seu OS pessoal, do zero ao painel aberto no navegador.</p>
 <div class="space-y-4">
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1"><span class="text-purple-400">1.</span> Crie a estrutura</h3><p class="text-neutral-300 text-sm">No terminal ou pedindo ao Claude, monte <code>meu-os/</code> com as subpastas e os JSON vazios (use a êÂ¡rvore do têÂ³pico 2).</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1"><span class="text-purple-400">1.</span> Crie a estrutura</h3><p class="text-neutral-300 text-sm">No terminal ou pedindo ao Claude, monte <code>meu-os/</code> com as subpastas e os JSON vazios (use a árvore do tópico 2).</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1"><span class="text-purple-400">2.</span> Abra <code>meu-os/</code> no Claude Code</h3><p class="text-neutral-300 text-sm">Aponte o Claude para a pasta-raiz.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1"><span class="text-purple-400">3.</span> Escreva o <code>CLAUDE.md</code> mestre</h3><p class="text-neutral-300 text-sm">Use o prompt 1. Inclua o mapa de pastas e as regras de manutenêÂ§êÂ£o.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1"><span class="text-purple-400">4.</span> Preencha os dados</h3><p class="text-neutral-300 text-sm">2ê¢â¬â3 projetos reais em <code>projetos.json</code>; suas assinaturas em <code>custo.json</code>; 3 skills em <code>skills.json</code>.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1"><span class="text-purple-400">5.</span> Gere o painel</h3><p class="text-neutral-300 text-sm">PeêÂ§a <code>painel/index.html</code> lendo os trêÂªs JSON: cards de projetos, lista de skills e total de custo com alerta de subuso.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1"><span class="text-purple-400">6.</span> Abra no navegador</h3><p class="text-neutral-300 text-sm">Dois cliques em <code>painel/index.html</code>. VocêÂª deve ver seus dados.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1"><span class="text-purple-400">7.</span> Teste a manutenêÂ§êÂ£o</h3><p class="text-neutral-300 text-sm">Em um <strong>chat novo</strong>, peêÂ§a: "Adicione o projeto X e atualize o painel." Se o Claude editar o JSON certo lendo sêÂ³ o <code>CLAUDE.md</code>, o sistema estêÂ¡ funcionando.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1"><span class="text-purple-400">3.</span> Escreva o <code>CLAUDE.md</code> mestre</h3><p class="text-neutral-300 text-sm">Use o prompt 1. Inclua o mapa de pastas e as regras de manutenção.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1"><span class="text-purple-400">4.</span> Preencha os dados</h3><p class="text-neutral-300 text-sm">2–3 projetos reais em <code>projetos.json</code>; suas assinaturas em <code>custo.json</code>; 3 skills em <code>skills.json</code>.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1"><span class="text-purple-400">5.</span> Gere o painel</h3><p class="text-neutral-300 text-sm">Peça <code>painel/index.html</code> lendo os três JSON: cards de projetos, lista de skills e total de custo com alerta de subuso.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1"><span class="text-purple-400">6.</span> Abra no navegador</h3><p class="text-neutral-300 text-sm">Dois cliques em <code>painel/index.html</code>. Você deve ver seus dados.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1"><span class="text-purple-400">7.</span> Teste a manutenção</h3><p class="text-neutral-300 text-sm">Em um <strong>chat novo</strong>, peça: "Adicione o projeto X e atualize o painel." Se o Claude editar o JSON certo lendo só o <code>CLAUDE.md</code>, o sistema está funcionando.</p></div>
 </div>
 </section>
 <!-- EXERCICIOS -->
 <section class="mb-16">
-<h2 class="text-2xl font-bold mb-6">ê¢ÅÂê¯Â¸Â ExercêÂ­cios</h2>
+<h2 class="text-2xl font-bold mb-6">✏️ Exercícios</h2>
 <div class="space-y-4">
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1">1. Monte a espinha dorsal <span class="text-xs text-neutral-500">(fêÂ¡cil)</span></h3><p class="text-neutral-300 text-sm">Crie a pasta-raiz com todas as subpastas e arquivos vazios. <span class="text-purple-400">CritêÂ©rio:</span> a êÂ¡rvore de pastas existe e bate com o exemplo.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1">2. Escreva o <code>CLAUDE.md</code> mestre <span class="text-xs text-neutral-500">(mêÂ©dio)</span></h3><p class="text-neutral-300 text-sm">MêÂ¡ximo ~250 palavras, com mapa de pastas e regras de manutenêÂ§êÂ£o. <span class="text-purple-400">CritêÂ©rio:</span> em um chat novo, o Claude descreve o sistema sêÂ³ lendo esse arquivo.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1">3. Gere o painel mêÂ­nimo <span class="text-xs text-neutral-500">(mêÂ©dio)</span></h3><p class="text-neutral-300 text-sm">FaêÂ§a o <code>index.html</code> mostrar projetos, skills e custo a partir dos JSON. <span class="text-purple-400">CritêÂ©rio:</span> abre no navegador e exibe seus dados reais.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1">4. Rastreie custo de verdade <span class="text-xs text-neutral-500">(mêÂ©dio)</span></h3><p class="text-neutral-300 text-sm">Preencha <code>custo.json</code> com suas assinaturas e marque a de menor uso. <span class="text-purple-400">CritêÂ©rio:</span> o painel destaca o serviêÂ§o subutilizado.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1">5. Comando de manutenêÂ§êÂ£o <span class="text-xs text-neutral-500">(difêÂ­cil)</span></h3><p class="text-neutral-300 text-sm">Em um chat novo, adicione uma skill nova pedindo ao Claude. <span class="text-purple-400">CritêÂ©rio:</span> <code>skills.json</code> êÂ© atualizado e a skill aparece no painel sem vocêÂª editar êÂ  mêÂ£o.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1">1. Monte a espinha dorsal <span class="text-xs text-neutral-500">(fácil)</span></h3><p class="text-neutral-300 text-sm">Crie a pasta-raiz com todas as subpastas e arquivos vazios. <span class="text-purple-400">Critério:</span> a árvore de pastas existe e bate com o exemplo.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1">2. Escreva o <code>CLAUDE.md</code> mestre <span class="text-xs text-neutral-500">(médio)</span></h3><p class="text-neutral-300 text-sm">Máximo ~250 palavras, com mapa de pastas e regras de manutenção. <span class="text-purple-400">Critério:</span> em um chat novo, o Claude descreve o sistema só lendo esse arquivo.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1">3. Gere o painel mínimo <span class="text-xs text-neutral-500">(médio)</span></h3><p class="text-neutral-300 text-sm">Faça o <code>index.html</code> mostrar projetos, skills e custo a partir dos JSON. <span class="text-purple-400">Critério:</span> abre no navegador e exibe seus dados reais.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1">4. Rastreie custo de verdade <span class="text-xs text-neutral-500">(médio)</span></h3><p class="text-neutral-300 text-sm">Preencha <code>custo.json</code> com suas assinaturas e marque a de menor uso. <span class="text-purple-400">Critério:</span> o painel destaca o serviço subutilizado.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h3 class="font-semibold mb-1">5. Comando de manutenção <span class="text-xs text-neutral-500">(difícil)</span></h3><p class="text-neutral-300 text-sm">Em um chat novo, adicione uma skill nova pedindo ao Claude. <span class="text-purple-400">Critério:</span> <code>skills.json</code> é atualizado e a skill aparece no painel sem você editar à mão.</p></div>
 </div>
 </section>
 <!-- PROMPTS PRONTOS -->
 <section class="mb-16">
-<h2 class="text-2xl font-bold mb-6">ê¢ÅÂ¨ê¯Â¸Â Prompts prontos</h2>
-<p class="text-neutral-300 text-sm mb-6">Cole estes no Claude Code apontado para a pasta <code>meu-os/</code>. Eles montam cada peêÂ§a do sistema. O banco completo estêÂ¡ na <a class="text-sky-400 hover:text-sky-300" href="../trilha4/modulo-4-1.html">Biblioteca ê¢â â Prompts</a>.</p>
+<h2 class="text-2xl font-bold mb-6">⌨️ Prompts prontos</h2>
+<p class="text-neutral-300 text-sm mb-6">Cole estes no Claude Code apontado para a pasta <code>meu-os/</code>. Eles montam cada peça do sistema. O banco completo está na <a class="text-sky-400 hover:text-sky-300" href="../trilha4/modulo-4-1.html">Biblioteca → Prompts</a>.</p>
 <div class="space-y-5">
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><p class="text-sm text-neutral-400 mb-2">1. Criar o <code>CLAUDE.md</code> mestre</p><pre class="font-mono text-sm bg-dark-900 rounded-lg p-4 overflow-x-auto text-neutral-200 whitespace-pre-wrap">Esta pasta êÂ© o meu "sistema operacional pessoal" para o Claude Code.
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><p class="text-sm text-neutral-400 mb-2">1. Criar o <code>CLAUDE.md</code> mestre</p><pre class="font-mono text-sm bg-dark-900 rounded-lg p-4 overflow-x-auto text-neutral-200 whitespace-pre-wrap">Esta pasta é o meu "sistema operacional pessoal" para o Claude Code.
 Crie um CLAUDE.md mestre, curto (~250 palavras), com:
 - mapa de pastas (projetos, skills, agentes, conhecimento, dados, painel);
-- o que cada arquivo em dados/ contêÂ©m (projetos.json, skills.json, custo.json);
-- regras de manutenêÂ§êÂ£o: ao eu pedir para adicionar projeto/skill/custo,
+- o que cada arquivo em dados/ contém (projetos.json, skills.json, custo.json);
+- regras de manutenção: ao eu pedir para adicionar projeto/skill/custo,
   atualize o JSON correto em dados/ e nunca invente valores.
-NêÂ£o escreva HTML aqui, sêÂ³ o CLAUDE.md.</pre></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><p class="text-sm text-neutral-400 mb-2">2. Gerar o painel HTML simples</p><pre class="font-mono text-sm bg-dark-900 rounded-lg p-4 overflow-x-auto text-neutral-200 whitespace-pre-wrap">Crie painel/index.html: uma êÂºnica pêÂ¡gina, sem framework e sem backend,
+Não escreva HTML aqui, só o CLAUDE.md.</pre></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><p class="text-sm text-neutral-400 mb-2">2. Gerar o painel HTML simples</p><pre class="font-mono text-sm bg-dark-900 rounded-lg p-4 overflow-x-auto text-neutral-200 whitespace-pre-wrap">Crie painel/index.html: uma única página, sem framework e sem backend,
 que carrega via fetch os arquivos dados/projetos.json, dados/skills.json
-e dados/custo.json e mostra trêÂªs blocos: cards de Projetos, lista de Skills
-e resumo de Custo do mêÂªs. Deve abrir direto no navegador (file://).
-Visual limpo e escuro. Comente o cêÂ³digo.</pre></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><p class="text-sm text-neutral-400 mb-2">3. Detectar ferramentas instaladas (onboarding)</p><pre class="font-mono text-sm bg-dark-900 rounded-lg p-4 overflow-x-auto text-neutral-200 whitespace-pre-wrap">Vasculhe minha mêÂ¡quina e detecte quais ferramentas de IA e dev eu uso
-(CLIs, editores, terminais, agentes). Use comandos seguros, sêÂ³ de leitura.
+e dados/custo.json e mostra três blocos: cards de Projetos, lista de Skills
+e resumo de Custo do mês. Deve abrir direto no navegador (file://).
+Visual limpo e escuro. Comente o código.</pre></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><p class="text-sm text-neutral-400 mb-2">3. Detectar ferramentas instaladas (onboarding)</p><pre class="font-mono text-sm bg-dark-900 rounded-lg p-4 overflow-x-auto text-neutral-200 whitespace-pre-wrap">Vasculhe minha máquina e detecte quais ferramentas de IA e dev eu uso
+(CLIs, editores, terminais, agentes). Use comandos seguros, só de leitura.
 Me mostre a lista para eu confirmar antes de salvar.
 Depois grave o resultado em dados/ferramentas.json.
-O que nêÂ£o achar, eu adiciono depois.</pre></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><p class="text-sm text-neutral-400 mb-2">4. Comando de manutenêÂ§êÂ£o do sistema</p><pre class="font-mono text-sm bg-dark-900 rounded-lg p-4 overflow-x-auto text-neutral-200 whitespace-pre-wrap">Vou pedir mudanêÂ§as no meu OS pessoal (adicionar projeto, skill, custo ou meta).
-Sempre leia o CLAUDE.md mestre primeiro, edite sêÂ³ o JSON correto em dados/
-e me diga o que mudou. Se algo nêÂ£o existir, me pergunte antes de criar.</pre></div>
+O que não achar, eu adiciono depois.</pre></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><p class="text-sm text-neutral-400 mb-2">4. Comando de manutenção do sistema</p><pre class="font-mono text-sm bg-dark-900 rounded-lg p-4 overflow-x-auto text-neutral-200 whitespace-pre-wrap">Vou pedir mudanças no meu OS pessoal (adicionar projeto, skill, custo ou meta).
+Sempre leia o CLAUDE.md mestre primeiro, edite só o JSON correto em dados/
+e me diga o que mudou. Se algo não existir, me pergunte antes de criar.</pre></div>
 </div>
 </section>
 <!-- ERROS COMUNS -->
 <section class="mb-16">
-<h2 class="text-2xl font-bold mb-6">ê¢Å¡Â ê¯Â¸Â Erros comuns</h2>
+<h2 class="text-2xl font-bold mb-6">⚠️ Erros comuns</h2>
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
 <ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">ê¢Åâ</span><span><strong>Querer tudo no dia 1.</strong> Tentar reproduzir um painel cheio de funêÂ§êÂµes de uma vez. <em>Corrija:</em> comece com pasta-raiz + <code>CLAUDE.md</code> + trêÂªs blocos no painel; cresêÂ§a por demanda.</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">ê¢Åâ</span><span><strong>Dados espalhados e sem formato.</strong> Guardar informaêÂ§êÂ£o em lugares aleatêÂ³rios que o painel nêÂ£o lêÂª. <em>Corrija:</em> centralize em <code>dados/</code> com JSON simples e consistente.</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">ê¢Åâ</span><span><strong>Chutar preêÂ§os e gastos.</strong> Inventar valores no rastreio de custo. <em>Corrija:</em> use sêÂ³ o que vocêÂª informar ou os preêÂ§os oficiais.</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">ê¢Åâ</span><span><strong><code>CLAUDE.md</code> mestre inchado.</strong> Encher de detalhes que mudam toda hora. <em>Corrija:</em> mantenha ~250 palavras; detalhes vêÂ£o para os JSON e <code>conhecimento/</code>.</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">ê¢Åâ</span><span><strong>Tratar o sistema como fechado.</strong> Achar que êÂ© "tudo ou nada" e travar quando algo nêÂ£o êÂ© detectado. <em>Corrija:</em> tudo êÂ© editêÂ¡vel; o que faltar, vocêÂª adiciona pedindo ao Claude.</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">✗</span><span><strong>Querer tudo no dia 1.</strong> Tentar reproduzir um painel cheio de funções de uma vez. <em>Corrija:</em> comece com pasta-raiz + <code>CLAUDE.md</code> + três blocos no painel; cresça por demanda.</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">✗</span><span><strong>Dados espalhados e sem formato.</strong> Guardar informação em lugares aleatórios que o painel não lê. <em>Corrija:</em> centralize em <code>dados/</code> com JSON simples e consistente.</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">✗</span><span><strong>Chutar preços e gastos.</strong> Inventar valores no rastreio de custo. <em>Corrija:</em> use só o que você informar ou os preços oficiais.</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">✗</span><span><strong><code>CLAUDE.md</code> mestre inchado.</strong> Encher de detalhes que mudam toda hora. <em>Corrija:</em> mantenha ~250 palavras; detalhes vão para os JSON e <code>conhecimento/</code>.</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">✗</span><span><strong>Tratar o sistema como fechado.</strong> Achar que é "tudo ou nada" e travar quando algo não é detectado. <em>Corrija:</em> tudo é editável; o que faltar, você adiciona pedindo ao Claude.</span></li>
 </ul>
 </div>
 </section>
 <!-- RESUMO -->
 <section class="mb-12">
 <div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">ê¢Åâ¦</span> Resumo do mêÂ³dulo</h2>
+<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do módulo</h2>
 <div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">ê¢Åâ</span><div><strong>O OS pessoal</strong><span class="text-neutral-400"> ê¢â¬â uma camada que vocêÂª junta (nêÂ£o compra): pasta-raiz + <code>CLAUDE.md</code> mestre + painel.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">ê¢Åâ</span><div><strong>Estrutura e dados</strong><span class="text-neutral-400"> ê¢â¬â uma subpasta por categoria e JSON simples em <code>dados/</code> que o painel lêÂª.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">ê¢Åâ</span><div><strong>O painel</strong><span class="text-neutral-400"> ê¢â¬â uma pêÂ¡gina que lêÂª JSON e mostra projetos, skills e custo de relance.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">ê¢Åâ</span><div><strong>Custo, onboarding e catêÂ¡logo</strong><span class="text-neutral-400"> ê¢â¬â o sistema se paga, se instala e nunca te deixa reinventar a roda.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong>O OS pessoal</strong><span class="text-neutral-400"> — uma camada que você junta (não compra): pasta-raiz + <code>CLAUDE.md</code> mestre + painel.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong>Estrutura e dados</strong><span class="text-neutral-400"> — uma subpasta por categoria e JSON simples em <code>dados/</code> que o painel lê.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong>O painel</strong><span class="text-neutral-400"> — uma página que lê JSON e mostra projetos, skills e custo de relance.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong>Custo, onboarding e catálogo</strong><span class="text-neutral-400"> — o sistema se paga, se instala e nunca te deixa reinventar a roda.</span></div></div>
 </div>
 <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-purple-400 mb-3">Checklist de conclusêÂ£o</h3>
+<h3 class="font-semibold text-purple-400 mb-3">Checklist de conclusão</h3>
 <ul class="space-y-2 text-sm text-neutral-300">
-<li>ê¢ËÂ Criei a pasta-raiz <code>meu-os/</code> com todas as subpastas.</li>
-<li>ê¢ËÂ Escrevi um <code>CLAUDE.md</code> mestre (~250 palavras) com mapa de pastas e regras de manutenêÂ§êÂ£o.</li>
-<li>ê¢ËÂ Preenchi <code>projetos.json</code>, <code>skills.json</code> e <code>custo.json</code> com dados reais.</li>
-<li>ê¢ËÂ Gerei <code>painel/index.html</code> e ele abre no navegador mostrando meus dados.</li>
-<li>ê¢ËÂ O rastreio de custo soma os gastos e destaca um serviêÂ§o subutilizado.</li>
-<li>ê¢ËÂ Testei um comando de manutenêÂ§êÂ£o em chat novo e o JSON certo foi atualizado.</li>
-<li>ê¢ËÂ (Opcional) Registrei uma meta e/ou explorei um agente open-source.</li>
+<li>☐ Criei a pasta-raiz <code>meu-os/</code> com todas as subpastas.</li>
+<li>☐ Escrevi um <code>CLAUDE.md</code> mestre (~250 palavras) com mapa de pastas e regras de manutenção.</li>
+<li>☐ Preenchi <code>projetos.json</code>, <code>skills.json</code> e <code>custo.json</code> com dados reais.</li>
+<li>☐ Gerei <code>painel/index.html</code> e ele abre no navegador mostrando meus dados.</li>
+<li>☐ O rastreio de custo soma os gastos e destaca um serviço subutilizado.</li>
+<li>☐ Testei um comando de manutenção em chat novo e o JSON certo foi atualizado.</li>
+<li>☐ (Opcional) Registrei uma meta e/ou explorei um agente open-source.</li>
 </ul>
 </div>
 <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-purple-400 mb-2">VocêÂª chegou ao fim da aprendizagem:</h3>
-<p class="text-neutral-300">Este êÂ© o êÂºltimo mêÂ³dulo do curso. O prêÂ³ximo passo êÂ© a <strong>Biblioteca</strong> ê¢â¬â seu acervo de prompts, skills e agentes prontos para consultar sempre que precisar.</p>
+<h3 class="font-semibold text-purple-400 mb-2">Você chegou ao fim da aprendizagem:</h3>
+<p class="text-neutral-300">Este é o último módulo do curso. O próximo passo é a <strong>Biblioteca</strong> — seu acervo de prompts, skills e agentes prontos para consultar sempre que precisar.</p>
 </div>
 <div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">ê¢â Â Voltar para a trilha</a>
-<a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="../trilha4/index.html">Explorar a Biblioteca ê¢â â</a>
+<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Voltar para a trilha</a>
+<a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="../trilha4/index.html">Explorar a Biblioteca →</a>
 </div>
 </div>
 </section>
@@ -634,7 +632,7 @@ e me diga o que mudou. Se algo nêÂ£o existir, me pergunte antes de criar.</
 <!-- FOOTER -->
 <footer class="border-t border-dark-600 py-8 mt-16">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Claude Code na PrêÂ¡tica ê¢â¬â <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a> êÂ· 2026</p>
+<p>Claude Code na Prática — <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica" target="_blank">ARCKHÉ AI.CLUB</a> · 2026</p>
 </div>
 </footer>
 <!-- SCRIPTS: nucleo v1 -->
@@ -643,7 +641,7 @@ e me diga o que mudou. Se algo nêÂ£o existir, me pergunte antes de criar.</
     (function(){ var tt=document.getElementById('theme-toggle'); if(!tt) return; var di=document.getElementById('theme-toggle-dark-icon'), li=document.getElementById('theme-toggle-light-icon'), html=document.documentElement;
       function sync(){ if(html.classList.contains('dark')){ li&&li.classList.remove('hidden'); di&&di.classList.add('hidden'); } else { di&&di.classList.remove('hidden'); li&&li.classList.add('hidden'); } }
       sync();
-      tt.addEventListener('click', function(){ html.classList.toggle('dark'); var dark=html.classList.contains('dark'); localStorage.setItem('theme', dark?'dark':'light'); try{ var p=JSON.parse(localStorage.getItem('ARCKHÉ.prefs')||'{}'); p.theme=dark?'ARCKHÉ-dark':'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); }catch(e){} html.style.colorScheme=dark?'dark':'light'; sync(); }); })();
+      tt.addEventListener('click', function(){ html.classList.toggle('dark'); var dark=html.classList.contains('dark'); localStorage.setItem('theme', dark?'dark':'light'); try{ var p=JSON.parse(localStorage.getItem('inema.prefs')||'{}'); p.theme=dark?'inema-dark':'claro'; localStorage.setItem('inema.prefs', JSON.stringify(p)); }catch(e){} html.style.colorScheme=dark?'dark':'light'; sync(); }); })();
     function openModal(id){ var m=document.getElementById(id); if(m){ m.classList.remove('hidden'); document.body.style.overflow='hidden'; } }
     function closeModal(){ document.querySelectorAll('.modal').forEach(function(m){ m.classList.add('hidden'); }); document.body.style.overflow='auto'; }
     document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
@@ -651,19 +649,19 @@ e me diga o que mudou. Se algo nêÂ£o existir, me pergunte antes de criar.</
 <!-- Camada de aprendizagem -->
 <script>
     window.addEventListener('DOMContentLoaded', function(){
-      if (window.ARCKHÉ && ARCKHÉ.registerCheck) {
-        ARCKHÉ.registerCheck('modulo-3-4#q1', {
+      if (window.ARCKHÉ AI && ARCKHÉ AI.registerCheck) {
+        ARCKHÉ AI.registerCheck('modulo-3-4#q1', {
           answer: 1,
           explain: {
-            0: 'NêÂ£o precisa ê¢â¬â o painel êÂ© uma pêÂ¡gina estêÂ¡tica que lêÂª JSON local; sem servidor pago.',
-            1: 'Isso! Dados centralizados em JSON + um CLAUDE.md mestre que diz qual arquivo editar êÂ© o que deixa tudo manutenêÂ­vel por linguagem natural.',
-            2: 'NêÂ£o hêÂ¡ comandos secretos ê¢â¬â o que conta êÂ© a estrutura (JSON + CLAUDE.md), nêÂ£o decorar fêÂ³rmulas.'
+            0: 'Não precisa — o painel é uma página estática que lê JSON local; sem servidor pago.',
+            1: 'Isso! Dados centralizados em JSON + um CLAUDE.md mestre que diz qual arquivo editar é o que deixa tudo manutenível por linguagem natural.',
+            2: 'Não há comandos secretos — o que conta é a estrutura (JSON + CLAUDE.md), não decorar fórmulas.'
           }
         });
       }
     });
   </script>
 <script src="../../assets/learn.js"></script>
-<script>if (window.ARCKHÉ && typeof window.ARCKHÉ.init==='function'){ window.ARCKHÉ.init(); }</script>
+<script>if (window.ARCKHÉ AI && typeof window.ARCKHÉ AI.init==='function'){ window.ARCKHÉ AI.init(); }</script>
 </body>
 </html>
