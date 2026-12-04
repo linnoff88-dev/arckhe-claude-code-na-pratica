@@ -75,7 +75,7 @@ of Dorothea Lange's documentary portraiture"
 
 ## Domain Mode Modifier Libraries
 
-### CARCKHÉ Mode
+### Cinema Mode
 **Camera specs:** RED V-Raptor, ARRI Alexa 65, Sony Venice 2, Blackmagic URSA
 **Lenses:** Cooke S7/i, Zeiss Supreme Prime, Atlas Orion anamorphic
 **Film stocks:** Kodak Vision3 500T (tungsten), Kodak Vision3 250D (daylight), Fuji Eterna Vivid
@@ -202,7 +202,7 @@ to Gemini's natural language format:
 ## Common Prompt Mistakes
 
 1. **Keyword stuffing**:stacking generic quality terms ("8K, masterpiece, best quality") adds nothing. Use only "ultra-realistic, high resolution" at the end
-2. **Tag lists**:Gemini wants prose, not "red car, sunset, mountain, cARCKHÉtic"
+2. **Tag lists**:Gemini wants prose, not "red car, sunset, mountain, cinematic"
 3. **Missing lighting**:The single biggest quality differentiator
 4. **No composition direction**:Results in generic centered framing
 5. **Vague style**:"make it look cool" vs specific art direction

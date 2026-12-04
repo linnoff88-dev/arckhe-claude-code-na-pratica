@@ -58,7 +58,7 @@ All 14 supported ratios. Availability varies by model:
 | `4:1` | Wide strip | Website banners, headers | âœ… | âŒ |
 | `1:8` | Extreme tall | Narrow vertical strips | âœ… | âŒ |
 | `8:1` | Extreme wide | Ultra-wide banners | âœ… | âŒ |
-| `21:9` | Ultra-wide | CARCKHÉtic, film-grade, ultra-wide monitors | âœ… | âŒ |
+| `21:9` | Ultra-wide | Cinematic, film-grade, ultra-wide monitors | âœ… | âŒ |
 
 ## Resolution Tiers
 
