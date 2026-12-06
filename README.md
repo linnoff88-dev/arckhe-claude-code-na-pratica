@@ -5,7 +5,7 @@
 Curso prático e gratuito sobre **Claude Code** — do zero ao produto. Sem jargão, sem
 pré-requisito de programação. Você aprende fazendo e sai com projetos reais no ar.
 
-🔗 **Acesse:** https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/ · Parte do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica)
+🔗 **Acesse:** https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/ · Parte do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-claude-code-na-pratica/)
 
 ## O que é
 
